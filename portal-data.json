@@ -1,710 +1,1596 @@
 {
-  "generated": "2026-12-07T17:18:43.750Z",
+  "generated": "2026-12-07T17:19:57.066Z",
   "laborWeeks": [
+    {
+      "weekKey": "12-05",
+      "weekDate": "2026-12-05",
+      "week": "Week Ending 12-05",
+      "totals": {
+        "dlCustomer": 1149,
+        "dlInternal": 118,
+        "dlSick": 52.5,
+        "dlVacation": 73,
+        "dlTotal": 1392.5,
+        "adminTotal": 160,
+        "total": 1552.5,
+        "utilization": 82.5
+      },
+      "employees": {
+        "Kennedy, Aleph": {
+          "customer": 32,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 8,
+          "total": 40
+        },
+        "Heaton, Alex": {
+          "customer": 34,
+          "internal": 6,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Martinez, Alicia": {
+          "customer": 37.5,
+          "internal": 2.5,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Longo, Audrey": {
+          "customer": 37.5,
+          "internal": 3,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40.5
+        },
+        "De Monsalbert, Barbara": {
+          "customer": 30,
+          "internal": 0,
+          "sick": 2,
+          "vacation": 8,
+          "total": 40
+        },
+        "Wolf, Ben": {
+          "customer": 36,
+          "internal": 4,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Knepper, Brennan": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Harris, Brooke": {
+          "customer": 0,
+          "internal": 37,
+          "sick": 0,
+          "vacation": 3,
+          "total": 40
+        },
+        "Glennon, Connor": {
+          "customer": 11.5,
+          "internal": 15,
+          "sick": 0.5,
+          "vacation": 13,
+          "total": 40
+        },
+        "Martinez, Cory": {
+          "customer": 38,
+          "internal": 0,
+          "sick": 2,
+          "vacation": 0,
+          "total": 40
+        },
+        "Cuccia, Craig": {
+          "customer": 32,
+          "internal": 8,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Jurczak, Edward": {
+          "customer": 39.5,
+          "internal": 0,
+          "sick": 0.5,
+          "vacation": 0,
+          "total": 40
+        },
+        "McDonald, Enrique": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Alvero, Garrett": {
+          "customer": 15.5,
+          "internal": 0,
+          "sick": 8.5,
+          "vacation": 16,
+          "total": 40
+        },
+        "Rendano, Gary": {
+          "customer": 32,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 8,
+          "total": 40
+        },
+        "Cina, Heather": {
+          "customer": 0,
+          "internal": 40,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Bosworth Jr., HJ": {
+          "customer": 28,
+          "internal": 0,
+          "sick": 14,
+          "vacation": 0,
+          "total": 42
+        },
+        "Heyl, Jack": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Hellmich, Jed": {
+          "customer": 34,
+          "internal": 11.5,
+          "sick": 1,
+          "vacation": 2.5,
+          "total": 49
+        },
+        "Meariman, Joel": {
+          "customer": 0,
+          "internal": 40,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Richards, Jon": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Catanzano, Jonathan": {
+          "customer": 36,
+          "internal": 4,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Henry, Kirk": {
+          "customer": 52.5,
+          "internal": 2,
+          "sick": 0,
+          "vacation": 1.5,
+          "total": 56
+        },
+        "Breaux, Kyle": {
+          "customer": 34,
+          "internal": 6,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Carter, Michael": {
+          "customer": 24,
+          "internal": 7,
+          "sick": 0,
+          "vacation": 0,
+          "total": 31
+        },
+        "Rongay, Morgan": {
+          "customer": 10,
+          "internal": 30,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Echeagaray, Nick": {
+          "customer": 0,
+          "internal": 36,
+          "sick": 0,
+          "vacation": 4,
+          "total": 40
+        },
+        "Poche, Parker": {
+          "customer": 46,
+          "internal": 1,
+          "sick": 0,
+          "vacation": 0,
+          "total": 47
+        },
+        "McNeil, Payton": {
+          "customer": 42,
+          "internal": 2,
+          "sick": 0,
+          "vacation": 0,
+          "total": 44
+        },
+        "Yemula, Rahul": {
+          "customer": 24,
+          "internal": 8,
+          "sick": 8,
+          "vacation": 0,
+          "total": 40
+        },
+        "Knepper, Riley": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Jourdan, Ross": {
+          "customer": 30.5,
+          "internal": 1.5,
+          "sick": 0,
+          "vacation": 8,
+          "total": 40
+        },
+        "Mobley, Tatiana": {
+          "customer": 40,
+          "internal": 0,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Lee, Tom": {
+          "customer": 41.5,
+          "internal": 1,
+          "sick": 0,
+          "vacation": 0,
+          "total": 42.5
+        },
+        "Dumas, Toni": {
+          "customer": 32.5,
+          "internal": 0,
+          "sick": 8,
+          "vacation": 0,
+          "total": 40.5
+        },
+        "Le, Tuan": {
+          "customer": 36,
+          "internal": 4,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Tiyapattanaputi, Warakorn": {
+          "customer": 38.5,
+          "internal": 1.5,
+          "sick": 0,
+          "vacation": 0,
+          "total": 40
+        },
+        "Ryland, Reese": {
+          "customer": 24,
+          "internal": 0,
+          "sick": 8,
+          "vacation": 8,
+          "total": 40
+        }
+      },
+      "customers": {
+        "Flavored Operations, LLC": 17.5,
+        "St. Tammany Parish Procurement": 16,
+        "Kohl's Department Stores, Inc.": 5.5,
+        "Rosehill Construction": 29.5,
+        "J Caldarera Company": 13,
+        "MG2": 7,
+        "Quality Technology Services, LLC": 290.5,
+        "Corgan": 166.5,
+        "Copeland and Johns": 0.5,
+        "CarMax": 129,
+        "Blue Whale Development": 2,
+        "Digital Engineering": 70,
+        "JJR Construction": 80,
+        "SCNZ Architects, LLC": 29.5,
+        "Edged": 48.25,
+        "Hoist & Crane Service Group": 0.5,
+        "JP Department of PW": 22,
+        "Frischhertz": 38,
+        "A/C Electric Service, Inc.": 11,
+        "Meyer & Associates, Inc.": 75.5,
+        "Waskey Bridges Inc.": 1.5,
+        "Basic Systems, Inc.": 39.5,
+        "Watermark Design": 15.5,
+        "Oracle": 14.25,
+        "Duplantis Design group": 1.5,
+        "Durr Heavy Construction": 7,
+        "POH+W Architects Ltd.": 14,
+        "Quality Infratech Intelligence, LLC (QII)": 3,
+        "Woodward Design Group": 1
+      },
+      "projects": {
+        "3011": {
+          "hours": 6.5,
+          "customer": "JP Department of PW",
+          "name": "3011",
+          "employees": {
+            "Carter, Michael": 6.5
+          }
+        },
+        "6012": {
+          "hours": 68,
+          "customer": "Digital Engineering",
+          "name": "6012",
+          "employees": {
+            "De Monsalbert, Barbara": 30,
+            "Martinez, Cory": 38
+          }
+        },
+        "20001": {
+          "hours": 3.5,
+          "customer": "JP Department of PW",
+          "name": "20001",
+          "employees": {
+            "Glennon, Connor": 1,
+            "Richards, Jon": 1.5,
+            "Carter, Michael": 1
+          }
+        },
+        "20006": {
+          "hours": 2,
+          "customer": "Watermark Design",
+          "name": "20006",
+          "employees": {
+            "Carter, Michael": 2
+          }
+        },
+        "22006": {
+          "hours": 13,
+          "customer": "J Caldarera Company",
+          "name": "22006",
+          "employees": {
+            "Kennedy, Aleph": 3,
+            "Heaton, Alex": 9,
+            "Carter, Michael": 1
+          }
+        },
+        "24002": {
+          "hours": 1.5,
+          "customer": "Watermark Design",
+          "name": "24002",
+          "employees": {
+            "Carter, Michael": 1.5
+          }
+        },
+        "24003": {
+          "hours": 1,
+          "customer": "JP Department of PW",
+          "name": "24003",
+          "employees": {
+            "Carter, Michael": 1
+          }
+        },
+        "26003": {
+          "hours": 4,
+          "customer": "JP Department of PW",
+          "name": "26003",
+          "employees": {
+            "Carter, Michael": 4
+          }
+        },
+        "26004": {
+          "hours": 7,
+          "customer": "JP Department of PW",
+          "name": "26004",
+          "employees": {
+            "Carter, Michael": 7
+          }
+        },
+        "26-052": {
+          "hours": 3,
+          "customer": "Flavored Operations, LLC",
+          "name": "26-052",
+          "employees": {
+            "Kennedy, Aleph": 0.5,
+            "Martinez, Alicia": 2,
+            "Glennon, Connor": 0.5
+          }
+        },
+        "24-042": {
+          "hours": 16,
+          "customer": "St. Tammany Parish Procurement",
+          "name": "24-042",
+          "employees": {
+            "Kennedy, Aleph": 15.5,
+            "Martinez, Alicia": 0.5
+          }
+        },
+        "26-116": {
+          "hours": 5.5,
+          "customer": "Kohl's Department Stores, Inc.",
+          "name": "26-116",
+          "employees": {
+            "Kennedy, Aleph": 0.5,
+            "Martinez, Alicia": 3.5,
+            "Glennon, Connor": 1.5
+          }
+        },
+        "25-002": {
+          "hours": 5.5,
+          "customer": "Rosehill Construction",
+          "name": "25-002",
+          "employees": {
+            "Kennedy, Aleph": 4.5,
+            "Glennon, Connor": 0.5,
+            "Richards, Jon": 0.5
+          }
+        },
+        "26-060": {
+          "hours": 8.5,
+          "customer": "Rosehill Construction",
+          "name": "26-060",
+          "employees": {
+            "Kennedy, Aleph": 2,
+            "Martinez, Alicia": 3,
+            "Glennon, Connor": 2.5,
+            "Ryland, Reese": 1
+          }
+        },
+        "26-137": {
+          "hours": 3,
+          "customer": "Rosehill Construction",
+          "name": "26-137",
+          "employees": {
+            "Kennedy, Aleph": 2,
+            "Glennon, Connor": 0.5,
+            "Richards, Jon": 0.5
+          }
+        },
+        "26-138": {
+          "hours": 5,
+          "customer": "Rosehill Construction",
+          "name": "26-138",
+          "employees": {
+            "Kennedy, Aleph": 4,
+            "Glennon, Connor": 0.5,
+            "Richards, Jon": 0.5
+          }
+        },
+        "25-109": {
+          "hours": 4.5,
+          "customer": "MG2",
+          "name": "25-109",
+          "employees": {
+            "Heaton, Alex": 4.5
+          }
+        },
+        "25-110": {
+          "hours": 2.5,
+          "customer": "MG2",
+          "name": "25-110",
+          "employees": {
+            "Heaton, Alex": 2.5
+          }
+        },
+        "25-086": {
+          "hours": 111,
+          "customer": "Quality Technology Services, LLC",
+          "name": "25-086",
+          "employees": {
+            "Heaton, Alex": 18,
+            "Cuccia, Craig": 4,
+            "Jurczak, Edward": 27,
+            "Rendano, Gary": 16,
+            "Hellmich, Jed": 6,
+            "Mobley, Tatiana": 40
+          }
+        },
+        "26-098": {
+          "hours": 2,
+          "customer": "Corgan",
+          "name": "26-098",
+          "employees": {
+            "Martinez, Alicia": 1,
+            "Poche, Parker": 1
+          }
+        },
+        "26-125": {
+          "hours": 64.5,
+          "customer": "Corgan",
+          "name": "26-125",
+          "employees": {
+            "Martinez, Alicia": 2.5,
+            "Longo, Audrey": 32.5,
+            "Poche, Parker": 29.5
+          }
+        },
+        "26-039": {
+          "hours": 6.5,
+          "customer": "Flavored Operations, LLC",
+          "name": "26-039",
+          "employees": {
+            "Martinez, Alicia": 6,
+            "Glennon, Connor": 0.5
+          }
+        },
+        "26-147": {
+          "hours": 8,
+          "customer": "Flavored Operations, LLC",
+          "name": "26-147",
+          "employees": {
+            "Martinez, Alicia": 8
+          }
+        },
+        "25-040": {
+          "hours": 0.5,
+          "customer": "Copeland and Johns",
+          "name": "25-040",
+          "employees": {
+            "Martinez, Alicia": 0.5
+          }
+        },
+        "25-093": {
+          "hours": 52,
+          "customer": "CarMax",
+          "name": "25-093",
+          "employees": {
+            "Martinez, Alicia": 6.5,
+            "McNeil, Payton": 25,
+            "Dumas, Toni": 20.5
+          }
+        },
+        "26-038": {
+          "hours": 2,
+          "customer": "Blue Whale Development",
+          "name": "26-038",
+          "employees": {
+            "Martinez, Alicia": 1.5,
+            "Glennon, Connor": 0.5
+          }
+        },
+        "26-033": {
+          "hours": 1.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-033",
+          "employees": {
+            "Martinez, Alicia": 1.5
+          }
+        },
+        "26-034": {
+          "hours": 2.5,
+          "customer": "Rosehill Construction",
+          "name": "26-034",
+          "employees": {
+            "Martinez, Alicia": 1,
+            "Glennon, Connor": 1.5
+          }
+        },
+        "26-069": {
+          "hours": 34,
+          "customer": "Corgan",
+          "name": "26-069",
+          "employees": {
+            "Longo, Audrey": 5,
+            "Rendano, Gary": 16,
+            "Poche, Parker": 12,
+            "McNeil, Payton": 1
+          }
+        },
+        "25-105": {
+          "hours": 14,
+          "customer": "Corgan",
+          "name": "25-105",
+          "employees": {
+            "Wolf, Ben": 10.5,
+            "Poche, Parker": 3.5
+          }
+        },
+        "23-044": {
+          "hours": 16,
+          "customer": "Quality Technology Services, LLC",
+          "name": "23-044",
+          "employees": {
+            "Wolf, Ben": 3,
+            "Alvero, Garrett": 7,
+            "Hellmich, Jed": 2.5,
+            "Jourdan, Ross": 3.5
+          }
+        },
+        "26-135": {
+          "hours": 28,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-135",
+          "employees": {
+            "Wolf, Ben": 22.5,
+            "Hellmich, Jed": 5.5
+          }
+        },
+        "26-126": {
+          "hours": 80,
+          "customer": "JJR Construction",
+          "name": "26-126",
+          "employees": {
+            "Knepper, Brennan": 40,
+            "Knepper, Riley": 40
+          }
+        },
+        "26-047": {
+          "hours": 18,
+          "customer": "SCNZ Architects, LLC",
+          "name": "26-047",
+          "employees": {
+            "Glennon, Connor": 1,
+            "Henry, Kirk": 8,
+            "Ryland, Reese": 9
+          }
+        },
+        "26-148": {
+          "hours": 34.25,
+          "customer": "Edged",
+          "name": "26-148",
+          "employees": {
+            "Glennon, Connor": 0.5,
+            "Catanzano, Jonathan": 3,
+            "Yemula, Rahul": 24,
+            "Tiyapattanaputi, Warakorn": 6.75
+          }
+        },
+        "25-097": {
+          "hours": 0.5,
+          "customer": "Hoist & Crane Service Group",
+          "name": "25-097",
+          "employees": {
+            "Glennon, Connor": 0.5
+          }
+        },
+        "26-093": {
+          "hours": 52,
+          "customer": "Corgan",
+          "name": "26-093",
+          "employees": {
+            "Cuccia, Craig": 28,
+            "Hellmich, Jed": 3,
+            "Breaux, Kyle": 21
+          }
+        },
+        "25-086.1": {
+          "hours": 12.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "25-086.1",
+          "employees": {
+            "Jurczak, Edward": 12.5
+          }
+        },
+        "26-130": {
+          "hours": 38,
+          "customer": "Frischhertz",
+          "name": "26-130",
+          "employees": {
+            "McDonald, Enrique": 15.5,
+            "Henry, Kirk": 1,
+            "Lee, Tom": 21.5
+          }
+        },
+        "26-065": {
+          "hours": 11,
+          "customer": "A/C Electric Service, Inc.",
+          "name": "26-065",
+          "employees": {
+            "McDonald, Enrique": 2,
+            "Lee, Tom": 9
+          }
+        },
+        "25-106": {
+          "hours": 48.5,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "25-106",
+          "employees": {
+            "McDonald, Enrique": 22,
+            "Bosworth Jr., HJ": 26,
+            "Henry, Kirk": 0.5
+          }
+        },
+        "26-144": {
+          "hours": 1.5,
+          "customer": "Waskey Bridges Inc.",
+          "name": "26-144",
+          "employees": {
+            "McDonald, Enrique": 0.5,
+            "Rongay, Morgan": 1
+          }
+        },
+        "24-023": {
+          "hours": 74.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "24-023",
+          "employees": {
+            "Alvero, Garrett": 1,
+            "Hellmich, Jed": 11.5,
+            "Richards, Jon": 3,
+            "Catanzano, Jonathan": 19,
+            "Breaux, Kyle": 12,
+            "Tiyapattanaputi, Warakorn": 28
+          }
+        },
+        "26-093.1": {
+          "hours": 37.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-093.1",
+          "employees": {
+            "Alvero, Garrett": 7.5,
+            "Hellmich, Jed": 3,
+            "Jourdan, Ross": 27
+          }
+        },
+        "26-009": {
+          "hours": 2,
+          "customer": "Digital Engineering",
+          "name": "26-009",
+          "employees": {
+            "Bosworth Jr., HJ": 2
+          }
+        },
+        "25-121": {
+          "hours": 39,
+          "customer": "Basic Systems, Inc.",
+          "name": "25-121",
+          "employees": {
+            "Heyl, Jack": 36,
+            "Henry, Kirk": 3
+          }
+        },
+        "26-136": {
+          "hours": 12,
+          "customer": "Watermark Design",
+          "name": "26-136",
+          "employees": {
+            "Heyl, Jack": 4,
+            "Rongay, Morgan": 8
+          }
+        },
+        "26-093.2": {
+          "hours": 2.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-093.2",
+          "employees": {
+            "Hellmich, Jed": 2.5
+          }
+        },
+        "25-075": {
+          "hours": 65,
+          "customer": "CarMax",
+          "name": "25-075",
+          "employees": {
+            "Richards, Jon": 27,
+            "McNeil, Payton": 8,
+            "Le, Tuan": 30
+          }
+        },
+        "24-022": {
+          "hours": 7,
+          "customer": "Quality Technology Services, LLC",
+          "name": "24-022",
+          "employees": {
+            "Richards, Jon": 7
+          }
+        },
+        "25-085": {
+          "hours": 7,
+          "customer": "Edged",
+          "name": "25-085",
+          "employees": {
+            "Catanzano, Jonathan": 7
+          }
+        },
+        "25-096": {
+          "hours": 7,
+          "customer": "Edged",
+          "name": "25-096",
+          "employees": {
+            "Catanzano, Jonathan": 7
+          }
+        },
+        "26-047.1": {
+          "hours": 11.5,
+          "customer": "SCNZ Architects, LLC",
+          "name": "26-047.1",
+          "employees": {
+            "Henry, Kirk": 3.5,
+            "Ryland, Reese": 8
+          }
+        },
+        "26-068": {
+          "hours": 0.5,
+          "customer": "Basic Systems, Inc.",
+          "name": "26-068",
+          "employees": {
+            "Henry, Kirk": 0.5
+          }
+        },
+        "26-095": {
+          "hours": 14.25,
+          "customer": "Oracle",
+          "name": "26-095",
+          "employees": {
+            "Henry, Kirk": 1.5,
+            "Breaux, Kyle": 1,
+            "Lee, Tom": 11,
+            "Tiyapattanaputi, Warakorn": 0.75
+          }
+        },
+        "24-078": {
+          "hours": 0.5,
+          "customer": "Duplantis Design group",
+          "name": "24-078",
+          "employees": {
+            "Henry, Kirk": 0.5
+          }
+        },
+        "26-003": {
+          "hours": 1,
+          "customer": "Duplantis Design group",
+          "name": "26-003",
+          "employees": {
+            "Henry, Kirk": 1
+          }
+        },
+        "26-102": {
+          "hours": 7,
+          "customer": "Durr Heavy Construction",
+          "name": "26-102",
+          "employees": {
+            "Henry, Kirk": 7
+          }
+        },
+        "25-054": {
+          "hours": 24,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "25-054",
+          "employees": {
+            "Henry, Kirk": 23,
+            "Rongay, Morgan": 1
+          }
+        },
+        "26-050": {
+          "hours": 3,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "26-050",
+          "employees": {
+            "Henry, Kirk": 3
+          }
+        },
+        "24-098": {
+          "hours": 14,
+          "customer": "POH+W Architects Ltd.",
+          "name": "24-098",
+          "employees": {
+            "McNeil, Payton": 8,
+            "Le, Tuan": 6
+          }
+        },
+        "25-100": {
+          "hours": 12,
+          "customer": "CarMax",
+          "name": "25-100",
+          "employees": {
+            "Dumas, Toni": 12
+          }
+        },
+        "26-140": {
+          "hours": 3,
+          "customer": "Quality Infratech Intelligence, LLC (QII)",
+          "name": "26-140",
+          "employees": {
+            "Tiyapattanaputi, Warakorn": 3
+          }
+        },
+        "25-035": {
+          "hours": 3,
+          "customer": "Rosehill Construction",
+          "name": "25-035",
+          "employees": {
+            "Ryland, Reese": 3
+          }
+        },
+        "26-146": {
+          "hours": 2,
+          "customer": "Rosehill Construction",
+          "name": "26-146",
+          "employees": {
+            "Ryland, Reese": 2
+          }
+        },
+        "26-129": {
+          "hours": 1,
+          "customer": "Woodward Design Group",
+          "name": "26-129",
+          "employees": {
+            "Ryland, Reese": 1
+          }
+        }
+      }
+    },
     {
       "weekKey": "11-28",
       "weekDate": "2026-11-28",
       "week": "Week Ending 11-28",
       "totals": {
-        "dlCustomer": 0,
-        "dlInternal": 0,
-        "dlSick": 0,
-        "dlVacation": 0,
-        "dlTotal": 0,
-        "adminTotal": 0,
-        "total": 0,
-        "utilization": 0
+        "dlCustomer": 657.5,
+        "dlInternal": 576.5,
+        "dlSick": 10,
+        "dlVacation": 109,
+        "dlTotal": 1353,
+        "adminTotal": 160,
+        "total": 1513,
+        "utilization": 48.6
       },
       "employees": {
         "Kennedy, Aleph": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 8,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "142 St. Tammany Parish Procurement : 24-042 Tammany Trace Bridge #7": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "68 Rosehill Construction : 26-060 Brookwood - Highway 44, Gonzales, LA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying : 1005 Holiday": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying : 1008 Personal/Vacation": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 16,
+          "total": 40
         },
         "Heaton, Alex": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 11.5,
+          "internal": 16.5,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "183 Edged : 26-148 MLU02 – LA Hwy 183, Richland Parish, LA : 26-148.2 Due Diligence Report": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "201 MG2 : 25-110 EDGED Mobile Campus (Pritchard)": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 25-086 QTS - Turkey, TX : 25-086.3 QTS - Turkey, TX - Phase 2 - Civil Site Plans": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "86 J Caldarera Company : 22006 LA Trace Subdivision Lot Study": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying : 1004 General Office": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 12,
+          "total": 40
         },
         "Martinez, Alicia": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
+          "customer": 19,
+          "internal": 19.5,
+          "sick": 1.5,
           "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 26-125 MV UPS BESS Standard V1.0": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "112 Flavored Operations, LLC : 26-052 7 Brew - Siegen, Baton Rouge, LA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "112 Flavored Operations, LLC : 26-147 Site Plan -7-Brew - 3200 Louisiana Ave Lafayette": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "181 Copeland and Johns : 25-040 UPS New Orleans Expansion": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "192 CarMax : 25-078 CarMax-Riverdale-UT : 25-078.7 Construction Documents": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 25-086 QTS - Turkey, TX : 25-086.4 QTS - Turkey, TX - Phase 2 - Construction Administration": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 26-033 QTS - Specifications Standards Maintenance": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "68 Rosehill Construction : 26-034 Brookwood – Highway 59 – St. Tammany : 26-034.1 Boundary & Resubdivision Survey": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying : 1007 Sick Leave": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Longo, Audrey": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "De Monsalbert, Barbara": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 16,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "84 Digital Engineering : 6012-40 JP Sewer Bond Program": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "97 (Internal) Perrin & Carter Inc. : 1005 Holiday": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "97 (Internal) Perrin & Carter Inc. : 1008 Personal/Vacation": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 8,
+          "total": 40
         },
         "Wolf, Ben": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 25-105 DAS114 (DC-5, DC-6, DC-7, and DC-8) : 25-105.2.1 DC-7 Construction Administration": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 23-044 QTS - SLC1 : 23-044.4 DC1 Civil Construction Admin": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 26-135 QTS-City of Turkey Roadway Assessment Turkey, TX": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Knepper, Brennan": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "254 JJR Construction : 26-126 Calcasieu River - Survey": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "68 Rosehill Construction : 25-035 Brookwood - Highway 42 Prairerville, LA : 25-035.1 Topographic & Boundary Survey": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Harris, Brooke": {
           "customer": 0,
-          "internal": 0,
-          "sick": 0,
+          "internal": 38,
+          "sick": 2,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Glennon, Connor": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 2.5,
+          "internal": 17.5,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "134 SCNZ Architects, LLC : 26-047 Renovation of 5307 Toler - Laitram Harahan Campus": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 20,
+          "total": 40
         },
         "Martinez, Cory": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 21,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 3,
+          "total": 40
         },
         "Cuccia, Craig": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 22,
+          "internal": 18,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 26-093 SLC2 Campus Plan - DC1-DC2 Civil Construction Drawings": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 24-023 QTS Cedar Rapids, IA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Jurczak, Edward": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
+          "customer": 19.5,
+          "internal": 16,
+          "sick": 4.5,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "McDonald, Enrique": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 22,
+          "internal": 18,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "48 Meyer & Associates, Inc. : 25-106 CPPJ Phase 3 Elliot Road Pump Station": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "48 Meyer & Associates, Inc. : 26-050 WCCH Booster Station": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Alvero, Garrett": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 16,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 8,
+          "total": 40
         },
         "Rendano, Gary": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Cina, Heather": {
           "customer": 0,
-          "internal": 0,
+          "internal": 24,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 16,
+          "total": 40
         },
         "Bosworth Jr., HJ": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24.5,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "247 Enginuity Global : 26-115 Buzzi Substation Tap Structural/Civil Design Stockton, PA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40.5
         },
         "Heyl, Jack": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "88 Watermark Design : 26-136 JP New Specialty Treatment Cour": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Hellmich, Jed": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 10,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 24-023 QTS Cedar Rapids, IA : 24-023.22 Construction Administration": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 25-086 QTS - Turkey, TX": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 17,
+          "total": 43
         },
         "Meariman, Joel": {
           "customer": 0,
-          "internal": 0,
+          "internal": 40,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Richards, Jon": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 5,
+          "internal": 35,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "192 CarMax : 25-078 CarMax-Riverdale-UT": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "87 JP Department of PW : 20001 JP Stumpf Blvd. Lighting": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Catanzano, Jonathan": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "183 Edged : 25-085 Monroe Data Center Campus : 25-085.3 Conceptual Civil Plans": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "234 Quality Infratech Intelligence, LLC (QII) : 26-081 ALC, Harris County, TX": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "234 Quality Infratech Intelligence, LLC (QII) : 26-140 Lower Mt. Vernon Rd. Posey County IN. : 26-140.2 Test Fit Analysis": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 24-023 QTS Cedar Rapids, IA : 24-023.23 CDR1 Site Infrastructure – 76th Ave. Water Main Extension Cedar Rapids, IA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Henry, Kirk": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 44.5,
+          "internal": 16.5,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "181 Copeland and Johns : 25-040 UPS New Orleans Expansion : 25-040.2 Structural Engineering Services": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "24 Durr Heavy Construction : 26-102 Professional Land Surveying services for the Hoist Crane parking lot in Harahan, LA : 26-102.1 Design and Detail Base Plate Revision": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "48 Meyer & Associates, Inc. : 25-054 POLC New Grain Terminal at Industrial Canal": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 61
         },
         "Breaux, Kyle": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 16,
+          "internal": 23,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "199 Oracle : 26-095 ABI01 – Entry Enhancement Civil Design - Hrly up to $95K": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 1,
+          "total": 40
         },
         "Carter, Michael": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 13.5,
+          "internal": 5,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "87 JP Department of PW : 3011-01 JP Harvey Blvd. Extension": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "88 Watermark Design : 20006 JP Fire Training Center": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "97 (Internal) Perrin & Carter Inc. : 1004 General Office": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 18.5
         },
         "Rongay, Morgan": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 12,
+          "internal": 28,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Echeagaray, Nick": {
           "customer": 0,
-          "internal": 0,
+          "internal": 40,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Poche, Parker": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 20.5,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "- No Customer/Project -": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 25-105 DAS114 (DC-5, DC-6, DC-7, and DC-8) : 25-105.0.1 DC-5 Construction Administration": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 25-105 DAS114 (DC-5, DC-6, DC-7, and DC-8) : 25-105.1.1 DC-6 Construction Administration": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "109 Corgan : 26-069 QTS - DFW3 - Lancaster, TX : 26-069.1 Campus Master Planning": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "192 CarMax : 25-075 CarMax-Uxbridge, MA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 4,
+          "total": 40.5
         },
         "McNeil, Payton": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 18.5,
+          "internal": 18,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "192 CarMax : 25-075 CarMax-Uxbridge, MA : 25-075.4 Site Entitlements - CarMax-Uxbridge, MA": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 8,
+          "total": 44.5
         },
         "Yemula, Rahul": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Knepper, Riley": {
-          "customer": 0,
+          "customer": 24,
           "internal": 0,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 24
         },
         "Jourdan, Ross": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 22.5,
+          "internal": 17.5,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "65 Quality Technology Services, LLC : 26-093.1 SLC1 Expansion, SLC2 Phase 1, and SLC Phase 2 Offsite Infrastructure Improvements V": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Mobley, Tatiana": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Lee, Tom": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 17,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "235 A/C Electric Service, Inc. : 26-065 1106 LeBeau Roof Assessment : 26-065.1 Roof Analysis - LeBeau Roof Design - Arabi, LA.": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "96 (Internal) Basin Engineering & Surveying : 1003 Professional Activities": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 41
         },
         "Dumas, Toni": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "customer": 12,
+          "internal": 16,
+          "sick": 4,
+          "vacation": 8,
+          "total": 40
         },
         "Le, Tuan": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 17,
+          "internal": 23,
           "sick": 0,
           "vacation": 0,
-          "total": 0
-        },
-        "68 Rosehill Construction : 26-034 Brookwood – Highway 59 – St. Tammany": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Tiyapattanaputi, Warakorn": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 24,
+          "internal": 16,
           "sick": 0,
           "vacation": 0,
-          "total": 0
+          "total": 40
         },
         "Ryland, Reese": {
-          "customer": 0,
-          "internal": 0,
+          "customer": 20,
+          "internal": 16,
           "sick": 0,
-          "vacation": 0,
-          "total": 0
-        },
-        "134 SCNZ Architects, LLC : 26-047.1 Renovation of 220 Plantation - Laitram Harahan Campus": {
-          "customer": 0,
-          "internal": 0,
-          "sick": 0,
-          "vacation": 0,
-          "total": 0
+          "vacation": 4,
+          "total": 40
         }
       },
-      "customers": {},
-      "projects": {}
+      "customers": {
+        "St. Tammany Parish Procurement": 7,
+        "Rosehill Construction": 14.5,
+        "Edged": 3.5,
+        "MG2": 3.5,
+        "Quality Technology Services, LLC": 191.75,
+        "J Caldarera Company": 4,
+        "Corgan": 58,
+        "Flavored Operations, LLC": 16.75,
+        "Copeland and Johns": 4,
+        "CarMax": 49,
+        "Digital Engineering": 37,
+        "JJR Construction": 44,
+        "SCNZ Architects, LLC": 61.5,
+        "Meyer & Associates, Inc.": 39.5,
+        "Enginuity Global": 21.5,
+        "Watermark Design": 17,
+        "JP Department of PW": 13,
+        "Quality Infratech Intelligence, LLC (QII)": 44,
+        "Durr Heavy Construction": 1.5,
+        "Oracle": 18,
+        "- No Customer/Project -": 1.5,
+        "A/C Electric Service, Inc.": 7
+      },
+      "projects": {
+        "3011": {
+          "hours": 11,
+          "customer": "JP Department of PW",
+          "name": "3011",
+          "employees": {
+            "Carter, Michael": 11
+          }
+        },
+        "6012": {
+          "hours": 37,
+          "customer": "Digital Engineering",
+          "name": "6012",
+          "employees": {
+            "De Monsalbert, Barbara": 16,
+            "Martinez, Cory": 21
+          }
+        },
+        "20001": {
+          "hours": 2,
+          "customer": "JP Department of PW",
+          "name": "20001",
+          "employees": {
+            "Richards, Jon": 1,
+            "Carter, Michael": 1
+          }
+        },
+        "20006": {
+          "hours": 1,
+          "customer": "Watermark Design",
+          "name": "20006",
+          "employees": {
+            "Carter, Michael": 1
+          }
+        },
+        "22006": {
+          "hours": 4,
+          "customer": "J Caldarera Company",
+          "name": "22006",
+          "employees": {
+            "Heaton, Alex": 3.5,
+            "Carter, Michael": 0.5
+          }
+        },
+        "24-042": {
+          "hours": 7,
+          "customer": "St. Tammany Parish Procurement",
+          "name": "24-042",
+          "employees": {
+            "Kennedy, Aleph": 4,
+            "Bosworth Jr., HJ": 3
+          }
+        },
+        "26-060": {
+          "hours": 5,
+          "customer": "Rosehill Construction",
+          "name": "26-060",
+          "employees": {
+            "Kennedy, Aleph": 4,
+            "Martinez, Alicia": 0.5,
+            "Glennon, Connor": 0.5
+          }
+        },
+        "26-148": {
+          "hours": 0.5,
+          "customer": "Edged",
+          "name": "26-148",
+          "employees": {
+            "Heaton, Alex": 0.5
+          }
+        },
+        "25-110": {
+          "hours": 3.5,
+          "customer": "MG2",
+          "name": "25-110",
+          "employees": {
+            "Heaton, Alex": 1.5,
+            "Catanzano, Jonathan": 2
+          }
+        },
+        "25-086": {
+          "hours": 76.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "25-086",
+          "employees": {
+            "Heaton, Alex": 6,
+            "Martinez, Alicia": 1,
+            "Jurczak, Edward": 19.5,
+            "Rendano, Gary": 24,
+            "Hellmich, Jed": 2,
+            "Mobley, Tatiana": 24
+          }
+        },
+        "26-125": {
+          "hours": 38.5,
+          "customer": "Corgan",
+          "name": "26-125",
+          "employees": {
+            "Martinez, Alicia": 0.5,
+            "Longo, Audrey": 24,
+            "Poche, Parker": 14
+          }
+        },
+        "26-052": {
+          "hours": 8,
+          "customer": "Flavored Operations, LLC",
+          "name": "26-052",
+          "employees": {
+            "Martinez, Alicia": 3,
+            "Glennon, Connor": 1,
+            "Cuccia, Craig": 4
+          }
+        },
+        "26-147": {
+          "hours": 8.75,
+          "customer": "Flavored Operations, LLC",
+          "name": "26-147",
+          "employees": {
+            "Martinez, Alicia": 8.75
+          }
+        },
+        "25-040": {
+          "hours": 4,
+          "customer": "Copeland and Johns",
+          "name": "25-040",
+          "employees": {
+            "Martinez, Alicia": 3,
+            "Henry, Kirk": 1
+          }
+        },
+        "25-078": {
+          "hours": 20,
+          "customer": "CarMax",
+          "name": "25-078",
+          "employees": {
+            "Martinez, Alicia": 1,
+            "Richards, Jon": 1,
+            "McNeil, Payton": 12,
+            "Dumas, Toni": 6
+          }
+        },
+        "26-033": {
+          "hours": 0.75,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-033",
+          "employees": {
+            "Martinez, Alicia": 0.75
+          }
+        },
+        "26-034": {
+          "hours": 1.5,
+          "customer": "Rosehill Construction",
+          "name": "26-034",
+          "employees": {
+            "Martinez, Alicia": 0.5,
+            "Le, Tuan": 1
+          }
+        },
+        "25-105": {
+          "hours": 3.5,
+          "customer": "Corgan",
+          "name": "25-105",
+          "employees": {
+            "Wolf, Ben": 0.5,
+            "Poche, Parker": 2,
+            "McNeil, Payton": 1
+          }
+        },
+        "23-044": {
+          "hours": 6,
+          "customer": "Quality Technology Services, LLC",
+          "name": "23-044",
+          "employees": {
+            "Wolf, Ben": 2.5,
+            "Hellmich, Jed": 2.5,
+            "Jourdan, Ross": 1
+          }
+        },
+        "26-135": {
+          "hours": 21,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-135",
+          "employees": {
+            "Wolf, Ben": 21
+          }
+        },
+        "26-126": {
+          "hours": 44,
+          "customer": "JJR Construction",
+          "name": "26-126",
+          "employees": {
+            "Knepper, Brennan": 20,
+            "Knepper, Riley": 20,
+            "Ryland, Reese": 4
+          }
+        },
+        "25-035": {
+          "hours": 8,
+          "customer": "Rosehill Construction",
+          "name": "25-035",
+          "employees": {
+            "Knepper, Brennan": 4,
+            "Knepper, Riley": 4
+          }
+        },
+        "26-047": {
+          "hours": 56.5,
+          "customer": "SCNZ Architects, LLC",
+          "name": "26-047",
+          "employees": {
+            "Glennon, Connor": 1,
+            "Heyl, Jack": 20,
+            "Henry, Kirk": 24.5,
+            "Ryland, Reese": 11
+          }
+        },
+        "26-093": {
+          "hours": 14.5,
+          "customer": "Corgan",
+          "name": "26-093",
+          "employees": {
+            "Cuccia, Craig": 10,
+            "Hellmich, Jed": 1.5,
+            "Richards, Jon": 3
+          }
+        },
+        "24-023": {
+          "hours": 66,
+          "customer": "Quality Technology Services, LLC",
+          "name": "24-023",
+          "employees": {
+            "Cuccia, Craig": 8,
+            "Alvero, Garrett": 16,
+            "Hellmich, Jed": 4,
+            "Catanzano, Jonathan": 9,
+            "Breaux, Kyle": 15,
+            "Tiyapattanaputi, Warakorn": 14
+          }
+        },
+        "25-106": {
+          "hours": 21,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "25-106",
+          "employees": {
+            "McDonald, Enrique": 21
+          }
+        },
+        "26-050": {
+          "hours": 1.5,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "26-050",
+          "employees": {
+            "McDonald, Enrique": 1,
+            "Henry, Kirk": 0.5
+          }
+        },
+        "26-115": {
+          "hours": 21.5,
+          "customer": "Enginuity Global",
+          "name": "26-115",
+          "employees": {
+            "Bosworth Jr., HJ": 21.5
+          }
+        },
+        "26-136": {
+          "hours": 16,
+          "customer": "Watermark Design",
+          "name": "26-136",
+          "employees": {
+            "Heyl, Jack": 4,
+            "Rongay, Morgan": 12
+          }
+        },
+        "25-085": {
+          "hours": 3,
+          "customer": "Edged",
+          "name": "25-085",
+          "employees": {
+            "Catanzano, Jonathan": 3
+          }
+        },
+        "26-081": {
+          "hours": 10,
+          "customer": "Quality Infratech Intelligence, LLC (QII)",
+          "name": "26-081",
+          "employees": {
+            "Catanzano, Jonathan": 8,
+            "Tiyapattanaputi, Warakorn": 2
+          }
+        },
+        "26-140": {
+          "hours": 34,
+          "customer": "Quality Infratech Intelligence, LLC (QII)",
+          "name": "26-140",
+          "employees": {
+            "Catanzano, Jonathan": 2,
+            "Yemula, Rahul": 24,
+            "Tiyapattanaputi, Warakorn": 8
+          }
+        },
+        "26-102": {
+          "hours": 1.5,
+          "customer": "Durr Heavy Construction",
+          "name": "26-102",
+          "employees": {
+            "Henry, Kirk": 1.5
+          }
+        },
+        "25-054": {
+          "hours": 17,
+          "customer": "Meyer & Associates, Inc.",
+          "name": "25-054",
+          "employees": {
+            "Henry, Kirk": 17
+          }
+        },
+        "26-095": {
+          "hours": 18,
+          "customer": "Oracle",
+          "name": "26-095",
+          "employees": {
+            "Breaux, Kyle": 1,
+            "Lee, Tom": 17
+          }
+        },
+        "26-069": {
+          "hours": 1.5,
+          "customer": "Corgan",
+          "name": "26-069",
+          "employees": {
+            "Poche, Parker": 1.5
+          }
+        },
+        "25-075": {
+          "hours": 29,
+          "customer": "CarMax",
+          "name": "25-075",
+          "employees": {
+            "Poche, Parker": 1.5,
+            "McNeil, Payton": 5.5,
+            "Dumas, Toni": 6,
+            "Le, Tuan": 16
+          }
+        },
+        "26-093.1": {
+          "hours": 21.5,
+          "customer": "Quality Technology Services, LLC",
+          "name": "26-093.1",
+          "employees": {
+            "Jourdan, Ross": 21.5
+          }
+        },
+        "26-065": {
+          "hours": 7,
+          "customer": "A/C Electric Service, Inc.",
+          "name": "26-065",
+          "employees": {
+            "Lee, Tom": 7
+          }
+        },
+        "26-047.1": {
+          "hours": 5,
+          "customer": "SCNZ Architects, LLC",
+          "name": "26-047.1",
+          "employees": {
+            "Ryland, Reese": 5
+          }
+        }
+      }
     },
     {
       "weekKey": "11-21",
