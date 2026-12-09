@@ -20846,6 +20846,11 @@ function structWeekLbl(wk){
 }
 
 // ── Backlog from the project master ──────────────────────────────────────
+// Time-and-materials work (Type = TM on the master) and every Meyer &
+// Associates project carry no backlog: the report leaves those cells blank.
+function structNoBacklog(cust, type){
+  return String(type || '').trim().toUpperCase() === 'TM' || /meyer\s*(&|and)\s*assoc/i.test(String(cust || ''));
+}
 function structBacklogRead(){
   try { var v = JSON.parse(localStorage.getItem(STRUCT_BL_KEY) || 'null'); return v && Array.isArray(v.rows) ? v : null; }
   catch(e){ return null; }
@@ -20864,15 +20869,16 @@ function structBacklogGroups(bl){
       var p = r.num.replace(/\.\d+$/, ''), pr = byNum[p];
       if (!pr || pr.cust === r.cust) par = p;
     }
-    var g = G[par] || (G[par] = { num:par, bl:0, parts:0, name:'', cust:'' });
-    g.bl += r.bl; g.parts++;
+    var g = G[par] || (G[par] = { num:par, bl:0, parts:0, blank:0, name:'', cust:'' });
+    if (structNoBacklog(r.cust, r.type)) g.blank++;
+    else { g.bl += r.bl; g.parts++; }
     if (r.num === par || !g.name) { g.name = r.name; g.cust = r.cust; }
   });
   return G;
 }
 function structBacklogTotal(bl){
   var G = structBacklogGroups(bl), t = 0, n = 0;
-  Object.keys(G).forEach(function(k){ if (G[k].bl > 0) { t += G[k].bl; n++; } });
+  Object.keys(G).forEach(function(k){ if (G[k].parts && G[k].bl > 0) { t += G[k].bl; n++; } });
   return { total:t, count:n };
 }
 function structPickMaster(){ var i = document.getElementById('struct-bl-file'); if (i) { i.value = ''; i.click(); } }
@@ -20885,7 +20891,7 @@ function structHandleMaster(inp){
       var wb = XLSX.read(new Uint8Array(ev.target.result), { type:'array' });
       var res = structParseMaster(wb);
       if (res.error) { toast(res.error, 'error'); return; }
-      var rec = { file:f.name, at:new Date().toISOString(), rows:res.rows, names:res.names };
+      var rec = { v:2, file:f.name, at:new Date().toISOString(), rows:res.rows, names:res.names };
       var t = structBacklogTotal(rec);
       rec.total = t.total; rec.count = t.count;
       localStorage.setItem(STRUCT_BL_KEY, JSON.stringify(rec));
@@ -20906,17 +20912,18 @@ function structParseMaster(wb){
       var hdr = (rows[h]||[]).map(function(c){ return String(c == null ? '' : c).trim().toLowerCase(); });
       var cNum = hdr.indexOf('project #'), cBl = hdr.indexOf('backlog'), cSt = hdr.indexOf('status');
       if (cNum < 0 || cBl < 0 || cSt < 0) continue;
-      var cName = hdr.indexOf('name'), cCust = hdr.indexOf('customer');
+      var cName = hdr.indexOf('name'), cCust = hdr.indexOf('customer'), cType = hdr.indexOf('type');
       var out = [], names = {};
       for (var i = h+1; i < rows.length; i++) {
         var r = rows[i] || [], n = r[cNum];
         if (n == null || n === '') continue;
         var num = (typeof n === 'number' && Math.floor(n) === n) ? String(n) : String(n).trim();
         // every project's name, so completed jobs still read properly
-        if (r[cName]) names[num] = [String(r[cName]).trim(), String(r[cCust] || '').trim()];
+        var typ = cType >= 0 ? String(r[cType] || '').trim() : '';
+        if (r[cName]) names[num] = [String(r[cName]).trim(), String(r[cCust] || '').trim(), typ];
         if (String(r[cSt] || '').trim().toLowerCase() !== 'active') continue;
         out.push({ num:num, name:String(r[cName] || '').trim(), cust:String(r[cCust] || '').trim(),
-                   bl:Math.round((parseFloat(r[cBl]) || 0) * 100) / 100 });
+                   type:typ, bl:Math.round((parseFloat(r[cBl]) || 0) * 100) / 100 });
       }
       if (!out.length) return { error:'Found the Projects tab, but no rows have Status = Active.' };
       return { rows:out, names:names };
@@ -21007,7 +21014,9 @@ function structBuildReport(wk){
     pr.name = structProjName(g, b, pr.title, bl);
     if (b && b.cust) pr.cust = b.cust;
     pr.by.sort(function(a,b){ return b.hrs - a.hrs; });
-    if (!bl) { pr.backlog = null; pr.blNote = 'No project master uploaded'; }
+    var nm = bl && bl.names && bl.names[g];
+    if (structNoBacklog(pr.cust, nm && nm[2]) || (b && !b.parts && b.blank)) { pr.backlog = null; pr.blank = true; pr.blNote = 'T&M or Meyer & Associates: no backlog'; }
+    else if (!bl) { pr.backlog = null; pr.blNote = 'No project master uploaded'; }
     else if (!b) { pr.backlog = null; pr.blNote = 'Not active on the uploaded master'; }
     else if (b.bl < 0) { pr.backlog = 0; pr.blNote = 'Over contract by $' + Math.round(-b.bl).toLocaleString(); }
     else { pr.backlog = b.bl; pr.blNote = b.parts > 1 ? b.parts + ' active lines rolled up' : 'Active'; }
@@ -21042,7 +21051,8 @@ function structRenderPanel(){
     '<div class="st-k">Weekly Structural Report</div>'+
     (bl
       ? '<div class="st-bl"><b>$' + Math.round(t.total).toLocaleString() + '</b><span>active backlog · ' + t.count + ' projects</span></div>'+
-        '<div class="st-src" title="' + structEsc(bl.file) + '">Uploaded ' + structDateLbl(bl.at) + ' · ' + structEsc(bl.file) + '</div>'
+        '<div class="st-src" title="' + structEsc(bl.file) + '">Uploaded ' + structDateLbl(bl.at) + ' · ' + structEsc(bl.file) + '</div>'+
+        (bl.v >= 2 ? '' : '<div class="st-src none">Replace the master once so T&amp;M projects drop out of backlog.</div>')
       : '<div class="st-src none">No project master uploaded yet. Backlog shows once one is.</div>')+
     '<div class="st-btns">'+
       '<button onclick="structPickMaster()" title="Projects tab of the project master: Backlog column for Status = Active">' + (bl ? 'Replace master' : 'Upload master') + '</button>'+
@@ -21193,7 +21203,7 @@ function structChartProjects(R){
     structFont(x, 12, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'left';
     x.fillText(Math.round(p.hrs * 10) / 10 + 'h', x0 + len + 8, y + 10.5);
     structFont(x, 12, p.backlog > 0); x.fillStyle = p.backlog > 0 ? STRUCT_C.ink : STRUCT_C.sub; x.textAlign = 'right';
-    x.fillText(p.backlog == null ? 'n/a' : p.backlog > 0 ? '$' + Math.round(p.backlog).toLocaleString() : '$0', W - 18, y + 10.5);
+    x.fillText(p.blank ? '' : p.backlog == null ? 'n/a' : p.backlog > 0 ? '$' + Math.round(p.backlog).toLocaleString() : '$0', W - 18, y + 10.5);
   });
   return g.c.toDataURL('image/png');
 }
@@ -21500,7 +21510,7 @@ function structWorkbook(R, ExcelJS, imgs){
     row.getCell(7).value = p.by.map(function(b){ return b.name + ' ' + (Math.round(b.hrs*10)/10); }).join(', ');
     row.getCell(8).value = Math.round(p.eff * 100) / 100; row.getCell(8).numFmt = USD;
     fx(row.getCell(9), 'IF(E' + r + '>0,H' + r + '/E' + r + ',0)', p.hrs ? p.eff / p.hrs : 0, RATE);
-    if (p.backlog == null) { row.getCell(10).value = 'n/a'; }
+    if (p.backlog == null) { row.getCell(10).value = p.blank ? null : 'n/a'; }
     else { row.getCell(10).value = Math.round(p.backlog * 100) / 100; row.getCell(10).numFmt = USD; }
     for (var c = 1; c <= 10; c++) {
       var cl = row.getCell(c);
@@ -21524,7 +21534,7 @@ function structWorkbook(R, ExcelJS, imgs){
     if (c4 >= 5) x.alignment = { horizontal:'right' }; }
   if (R.projects.length) Pj.addConditionalFormatting({ ref:'E6:E' + PL, rules:[{ type:'dataBar', minLength:0, maxLength:100,
     cfvo:[{ type:'num', value:0 }, { type:'max' }], color:{ argb:'FF5B9BD5' } }] });
-  Pj.getCell(PT + 2, 2).value = 'Highlighted: the ' + STRUCT_TOP + ' projects with the most structural hours. Blended effective rate = labor cost ÷ hours, each person’s hours at their effective rate. Backlog n/a: not an active project on the uploaded master.';
+  Pj.getCell(PT + 2, 2).value = 'Highlighted: the ' + STRUCT_TOP + ' projects with the most structural hours. Blended effective rate = labor cost ÷ hours, each person’s hours at their effective rate. Backlog n/a: not an active project on the uploaded master. Blank: time-and-materials or Meyer & Associates work, which carries no backlog.';
   Pj.getCell(PT + 2, 2).font = F({ size:9, italic:true, color:{ argb:MUTED } });
 
   // ── Hours by employee and project (matrix) ─────────────────────────────
