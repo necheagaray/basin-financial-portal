@@ -23,7 +23,7 @@
   var API = '/api/portal-store';
   var SHARED = ['basin_wf_data','basin_cap_weeks_v2','basin_cap_deleted','basin_cap_seed_hidden',
     'basin_budget_actuals','basin_q4_forecast_v1','basin_q4_versions','basin_posted_forecast',
-    'basin_wc_snapshots','basin_wc_models_v1','basin_opex_detail_v1','basin_payroll_runs_v1'];
+    'basin_wc_snapshots','basin_wc_models_v1','basin_opex_detail_v1','basin_payroll_runs_v1','basin_struct_backlog_v1'];
   var META = '__portal_sync';
   var ls; try { ls = window.localStorage; ls.getItem('x'); } catch(e){ return; }
   var rawSet = Storage.prototype.setItem, rawGet = Storage.prototype.getItem, rawDel = Storage.prototype.removeItem;
@@ -3671,6 +3671,23 @@ body.wf-locked #panel-employees > div:has(.wf-sub-tabs){
 .wc-ico{width:18px;height:18px;flex-shrink:0;filter:drop-shadow(0 0 4px rgba(255,210,74,0.25));}
 .wc-span{text-align:center !important;color:#e8f0ff;background:rgba(255,255,255,0.025);}
 .wc-span span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:1px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-top:1px;}
+#cap-struct{flex-shrink:0;padding:14px 16px 16px;border-top:1px solid rgba(0,212,255,0.14);
+  background:linear-gradient(180deg,rgba(10,22,44,0.9),rgba(6,12,28,0.98));}
+#cap-struct .st-k{font-family:var(--hud);font-size:11.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#f5c26b;margin-bottom:9px;}
+#cap-struct .st-bl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+#cap-struct .st-bl b{font-family:var(--hud);font-size:20px;font-weight:900;color:#fff;}
+#cap-struct .st-bl span{font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,0.6);}
+#cap-struct .st-src{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.45);margin-top:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#cap-struct .st-src.none{white-space:normal;color:rgba(255,255,255,0.5);}
+#cap-struct .st-btns{display:flex;gap:7px;margin-top:11px;}
+#cap-struct button{flex:1;cursor:pointer;padding:8px 8px;border-radius:8px;font-family:var(--inter);font-size:11.5px;font-weight:700;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);}
+#cap-struct button:hover{background:rgba(255,255,255,0.1);}
+#cap-struct button.go{background:rgba(245,194,107,0.14);border-color:rgba(245,194,107,0.55);color:#f5c26b;}
+#cap-struct button.go:hover{background:rgba(245,194,107,0.24);}
+#cap-struct button:disabled{opacity:0.4;cursor:default;}
+#cap-struct button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
@@ -3897,6 +3914,7 @@ body.wf-locked #panel-employees > div:has(.wf-sub-tabs){
       <div id="cap-week-list" style="flex:1;overflow-y:auto;padding:8px 0;">
         <div style="font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.2);padding:16px;text-align:center;">No data uploaded yet</div>
       </div>
+      <div id="cap-struct"></div>
     </div>
     <!-- MAIN: dashboard -->
     <div id="cap-main" style="flex:1;overflow-y:auto;background:rgba(0,8,18,0.97);">
@@ -12774,7 +12792,7 @@ async function syncToGitHub(silent){
   function readKey(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
   var payload={generated:pubAt,laborWeeks:weeks,
     q4:readKey('basin_q4_forecast_v1'),q4Versions:readKey('basin_q4_versions'),budgetActuals:readKey('basin_budget_actuals'),
-    pendingContracts:pcRead(),pendingContractsAt:(pcMeta().editedAt||pubAt),wcSnapshots:wcPublishList(),opex:opxPublishList(),payrollRuns:PAYROLL_RUNS};
+    pendingContracts:pcRead(),pendingContractsAt:(pcMeta().editedAt||pubAt),wcSnapshots:wcPublishList(),opex:opxPublishList(),payrollRuns:PAYROLL_RUNS,structBacklog:readKey('basin_struct_backlog_v1')};
   var dot=document.getElementById('sync-dot'); if(dot)dot.className='sync-dot pending';
   var msg=document.getElementById('sync-msg'); if(msg)msg.textContent='Publishing '+weeks.length+' week(s)...';
   try{
@@ -15630,6 +15648,7 @@ function revPoolRecalc() {
 function renderCapSidebar() {
   var el = document.getElementById('cap-week-list');
   if (!el) return;
+  if (typeof structRenderPanel === 'function') setTimeout(structRenderPanel, 0);
   var weeks = (WF_DATA.laborWeeks||[]);
   if (!weeks.length){
     el.innerHTML='<div style="padding:18px 16px;text-align:center;">'+
@@ -15680,6 +15699,7 @@ function renderCapSidebar() {
         : '')+
     '</div>';
   }).join('');
+  if (typeof structRenderPanel === 'function') structRenderPanel();
 }
 
 function capRestoreSeedWeek() {
@@ -20454,6 +20474,10 @@ function loadPublishedData() {
       if (j.q4 && !localStorage.getItem('basin_q4_forecast_v1')) {
         try { localStorage.setItem('basin_q4_forecast_v1', JSON.stringify(j.q4)); } catch(e){}
       }
+      if (j.structBacklog && !localStorage.getItem('basin_struct_backlog_v1')) {
+        try { localStorage.setItem('basin_struct_backlog_v1', JSON.stringify(j.structBacklog)); } catch(e){}
+        if (typeof structRenderPanel === 'function') structRenderPanel();
+      }
       if (j.budgetActuals && !localStorage.getItem('basin_budget_actuals')) {
         try { localStorage.setItem('basin_budget_actuals', JSON.stringify(j.budgetActuals)); } catch(e){}
       }
@@ -20511,7 +20535,8 @@ function capDownloadData() {
     pendingContractsAt: pcMeta().editedAt || new Date().toISOString(),
     wcSnapshots: wcPublishList(),
     opex: opxPublishList(),
-    payrollRuns: PAYROLL_RUNS
+    payrollRuns: PAYROLL_RUNS,
+    structBacklog: readKey('basin_struct_backlog_v1')
   };
   var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   var a = document.createElement('a');
@@ -20712,7 +20737,12 @@ function parseEmployeeSummary(rows) {
       if (isInt) {
         if (SICK_CODES.indexOf(code)>=0)     employees[curEmp].sick     +=hrs;
         else if (VAC_CODES.indexOf(code)>=0) employees[curEmp].vacation +=hrs;
-        else                                 employees[curEmp].internal  +=hrs;
+        else {
+          employees[curEmp].internal  +=hrs;
+          // keep the code too (1005 holiday, 1010 bereavement, 1004 office...)
+          var ic=employees[curEmp].intCodes||(employees[curEmp].intCodes={});
+          ic[code||'other']=(ic[code||'other']||0)+hrs;
+        }
       } else {
         employees[curEmp].customer+=hrs;
         // Extract customer name: before the " : " separator
@@ -20726,7 +20756,10 @@ function parseEmployeeSummary(rows) {
         var projM=label.match(/:\s*(\d{2}-\d{3}(?:\.\d+)?)/);
         var projNum=projM?projM[1]:code;
         if (projNum) {
-          if (!projects[projNum]) projects[projNum]={hours:0,customer:custName,name:projNum,employees:{}};
+          if (!projects[projNum]) {
+            var after=label.split(projNum).slice(1).join(projNum).replace(/^[\s:\-]+/,'').trim();
+            projects[projNum]={hours:0,customer:custName,name:projNum,title:after,employees:{}};
+          }
           projects[projNum].hours+=hrs;
           projects[projNum].employees[curEmp]=(projects[projNum].employees[curEmp]||0)+hrs;
         }
@@ -20747,13 +20780,790 @@ function parseEmployeeSummary(rows) {
   });
   var dlUtil=(dlCust+dlInt+dlSick+dlVac)>0?Math.round(dlCust/(dlCust+dlInt+dlSick+dlVac)*1000)/10:0;
   return {
-    weekKey, weekDate, week:weekLabel,
+    weekKey, weekDate, week:weekLabel, intSplit:true,
     totals:{dlCustomer:Math.round(dlCust*10)/10,dlInternal:Math.round(dlInt*10)/10,
       dlSick:Math.round(dlSick*10)/10,dlVacation:Math.round(dlVac*10)/10,
       dlTotal:Math.round(dlTot*10)/10,adminTotal:Math.round(adTot*10)/10,
       total:Math.round((dlTot+adTot)*10)/10,utilization:dlUtil},
     employees, customers, projects
   };
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════
+// WEEKLY STRUCTURAL LABOR REPORT
+// Built from the selected capacity week. Shows where the structural team's
+// hours went, each person's utilization (customer project hours / all hours,
+// sick, vacation, holiday and bereavement included), the standard cost rate
+// (salary / 2080) against the effective rate for the week (weekly salary /
+// hours logged), blended rates on the projects they worked, and each
+// project's revenue backlog from the most recently uploaded project master.
+// ══════════════════════════════════════════════════════════════════════════
+var STRUCT_ROSTER = [
+  { first:'Enrique', last:'McDonald' },
+  { first:'HJ',      last:'Bosworth' },
+  { first:'Tom',     last:'Lee' },
+  { first:'Jack',    last:'Heyl' },
+  { first:'Kirk',    last:'Henry' },
+  { first:'Morgan',  last:'' }
+];
+var STRUCT_BL_KEY = 'basin_struct_backlog_v1';
+var STRUCT_TOP = 5;                       // projects highlighted as "top worked"
+var STRUCT_FULL_WEEK = 35;                // below this a timesheet looks partial
+var STRUCT_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var STRUCT_MONTH = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function structEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function structTokens(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); }
+// "Last, First" or "First Last" -> {first:[tokens], last:[tokens]}
+function structSplitName(n){
+  n = String(n||'');
+  var i = n.indexOf(',');
+  if (i > 0) return { last:structTokens(n.slice(0,i)), first:structTokens(n.slice(i+1)) };
+  var t = structTokens(n);
+  return { first:t.slice(0,1), last:t.slice(1) };
+}
+function structIsPerson(name, r){
+  var p = structSplitName(name);
+  if (p.first.indexOf(r.first.toLowerCase()) < 0) return false;
+  return !r.last || p.last.indexOf(r.last.toLowerCase()) >= 0;
+}
+function structDisplay(name, r){
+  var p = String(name||'').indexOf(',') > 0 ? String(name).split(',') : null;
+  if (p) return (p[1].trim() + ' ' + p[0].replace(/\s+Jr\.?$/i,' Jr.').trim()).replace(/\s+/g,' ');
+  return name || (r.first + (r.last ? ' ' + r.last : ''));
+}
+function structDateLbl(iso){
+  if (!iso) return '';
+  var d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  return STRUCT_MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+function structWeekLbl(wk){
+  var d = String(wk.weekDate || '');
+  var m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? STRUCT_MONTH[+m[2]-1] + ' ' + (+m[3]) + ', ' + m[1] : (wk.week || wk.weekKey);
+}
+
+// ── Backlog from the project master ──────────────────────────────────────
+function structBacklogRead(){
+  try { var v = JSON.parse(localStorage.getItem(STRUCT_BL_KEY) || 'null'); return v && Array.isArray(v.rows) ? v : null; }
+  catch(e){ return null; }
+}
+// Group active rows the way the rest of the portal does: a sub-project rolls
+// into its parent unless it bills a different customer; 26-093, 26-093.1 and
+// 26-093.2 stand alone.
+function structBacklogGroups(bl){
+  var G = {};
+  if (!bl) return G;
+  var byNum = {};
+  bl.rows.forEach(function(r){ if (!byNum[r.num]) byNum[r.num] = r; });
+  bl.rows.forEach(function(r){
+    var par = r.num;
+    if (/\.\d+$/.test(r.num) && !capNoRollup(r.num)) {
+      var p = r.num.replace(/\.\d+$/, ''), pr = byNum[p];
+      if (!pr || pr.cust === r.cust) par = p;
+    }
+    var g = G[par] || (G[par] = { num:par, bl:0, parts:0, name:'', cust:'' });
+    g.bl += r.bl; g.parts++;
+    if (r.num === par || !g.name) { g.name = r.name; g.cust = r.cust; }
+  });
+  return G;
+}
+function structBacklogTotal(bl){
+  var G = structBacklogGroups(bl), t = 0, n = 0;
+  Object.keys(G).forEach(function(k){ if (G[k].bl > 0) { t += G[k].bl; n++; } });
+  return { total:t, count:n };
+}
+function structPickMaster(){ var i = document.getElementById('struct-bl-file'); if (i) { i.value = ''; i.click(); } }
+function structHandleMaster(inp){
+  var f = inp.files && inp.files[0];
+  if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(ev){
+    try {
+      var wb = XLSX.read(new Uint8Array(ev.target.result), { type:'array' });
+      var res = structParseMaster(wb);
+      if (res.error) { toast(res.error, 'error'); return; }
+      var rec = { file:f.name, at:new Date().toISOString(), rows:res.rows, names:res.names };
+      var t = structBacklogTotal(rec);
+      rec.total = t.total; rec.count = t.count;
+      localStorage.setItem(STRUCT_BL_KEY, JSON.stringify(rec));
+      if (typeof GH_CONFIG !== 'undefined' && GH_CONFIG && GH_CONFIG.token) syncToGitHub(true);
+      structRenderPanel();
+      toast('Backlog loaded: $' + Math.round(t.total).toLocaleString() + ' across ' + t.count + ' active projects', 'success');
+    } catch(err) { toast('Could not read that file: ' + err.message, 'error'); }
+  };
+  rd.readAsArrayBuffer(f);
+}
+// Projects tab: find the header row (Project #, Backlog, Status) and keep
+// every row whose Status is Active.
+function structParseMaster(wb){
+  var names = wb.SheetNames.slice().sort(function(a,b){ return (b === 'Projects') - (a === 'Projects'); });
+  for (var s = 0; s < names.length; s++) {
+    var rows = XLSX.utils.sheet_to_json(wb.Sheets[names[s]], { header:1, defval:null });
+    for (var h = 0; h < Math.min(15, rows.length); h++) {
+      var hdr = (rows[h]||[]).map(function(c){ return String(c == null ? '' : c).trim().toLowerCase(); });
+      var cNum = hdr.indexOf('project #'), cBl = hdr.indexOf('backlog'), cSt = hdr.indexOf('status');
+      if (cNum < 0 || cBl < 0 || cSt < 0) continue;
+      var cName = hdr.indexOf('name'), cCust = hdr.indexOf('customer');
+      var out = [], names = {};
+      for (var i = h+1; i < rows.length; i++) {
+        var r = rows[i] || [], n = r[cNum];
+        if (n == null || n === '') continue;
+        var num = (typeof n === 'number' && Math.floor(n) === n) ? String(n) : String(n).trim();
+        // every project's name, so completed jobs still read properly
+        if (r[cName]) names[num] = [String(r[cName]).trim(), String(r[cCust] || '').trim()];
+        if (String(r[cSt] || '').trim().toLowerCase() !== 'active') continue;
+        out.push({ num:num, name:String(r[cName] || '').trim(), cust:String(r[cCust] || '').trim(),
+                   bl:Math.round((parseFloat(r[cBl]) || 0) * 100) / 100 });
+      }
+      if (!out.length) return { error:'Found the Projects tab, but no rows have Status = Active.' };
+      return { rows:out, names:names };
+    }
+  }
+  return { error:'Could not find a Projects tab with Project #, Backlog and Status columns.' };
+}
+
+// ── The report ───────────────────────────────────────────────────────────
+function structWeek(){
+  var weeks = WF_DATA.laborWeeks || [];
+  return weeks.filter(function(w){ return w.weekKey === CAP_SELECTED_WEEK; })[0] || weeks[0] || null;
+}
+function structFindWage(r){
+  var pool = (WF_DATA.wages || []).concat(WF_DATA.separations || []);
+  return pool.filter(function(w){ return structIsPerson(w.name, r); })[0] || null;
+}
+function structProjName(num, blG, wkTitle, bl){
+  if (blG && blG.name) return blG.name;
+  var nm = bl && bl.names && bl.names[num];
+  if (nm && nm[0]) return nm[0];
+  var ap = (typeof AP_DATA !== 'undefined' ? AP_DATA : []).filter(function(x){ return x.num === num; })[0];
+  if (ap && ap.name) return ap.name;
+  return wkTitle || '';
+}
+
+function structBuildReport(wk){
+  var emps = wk.employees || {}, projs = wk.projects || {};
+  var bl = structBacklogRead(), BG = structBacklogGroups(bl);
+  var split = !!wk.intSplit;
+  var notes = [];
+
+  var people = STRUCT_ROSTER.map(function(r){
+    var key = Object.keys(emps).filter(function(n){ return structIsPerson(n, r); })[0] || null;
+    var wage = structFindWage(r);
+    var e = key ? emps[key] : null;
+    var P = { roster:r, key:key, name:structDisplay(key || (wage && wage.name), r),
+              title:(wage && wage.position) || '', has:!!(e && e.total > 0),
+              total:0, cust:0, proj:0, untag:0, other:0, holiday:0, bereave:0, sick:0, vac:0,
+              salary:0, hourly:false, std:0, weekly:0, eff:0, cost:0, projects:{} };
+    if (wage) {
+      P.hourly = wage.payType === 'Hourly';
+      P.salary = P.hourly ? 0 : (wage.annualSalary || 0);
+      P.std = P.hourly ? (wage.hourlyRate || 0) : P.salary / 2080;
+      P.weekly = P.hourly ? 0 : P.salary / 52;
+    }
+    if (P.has) {
+      P.total = e.total || 0; P.cust = e.customer || 0; P.sick = e.sick || 0; P.vac = e.vacation || 0;
+      var ic = e.intCodes || {};
+      P.holiday = ic['1005'] || 0; P.bereave = ic['1010'] || 0;
+      P.other = Math.max(0, (e.internal || 0) - P.holiday - P.bereave);
+      Object.keys(projs).forEach(function(k){
+        var h = (projs[k].employees || {})[key] || 0;
+        if (!h) return;
+        var g = capParentOf(k);
+        var pp = P.projects[g] || (P.projects[g] = { hrs:0, codes:{} });
+        pp.hrs += h; pp.codes[k] = (pp.codes[k] || 0) + h;
+        P.proj += h;
+      });
+      P.untag = Math.max(0, P.cust - P.proj);
+      P.eff = P.hourly ? P.std : (P.total > 0 ? P.weekly / P.total : 0);
+      P.cost = P.hourly ? P.std * P.total : (P.salary ? P.weekly : 0);
+      if (!wage || (!P.salary && !P.hourly)) notes.push(P.name + ' has no salary on the Employees tab, so no cost rate is shown.');
+      if (!P.hourly && P.total < STRUCT_FULL_WEEK && P.salary)
+        notes.push(P.name + ' logged ' + P.total + ' hours, a partial week; spreading the full weekly salary over them puts the effective rate above the standard rate.');
+    } else {
+      notes.push(P.name + (r.sometimes ? ' did not submit a timesheet this week (does not always submit one).' : ' has no timesheet in this week’s report.'));
+    }
+    return P;
+  });
+
+  // projects the team worked, grouped the same way as the capacity page
+  var PJ = {};
+  people.forEach(function(P){
+    Object.keys(P.projects).forEach(function(g){
+      var pr = PJ[g] || (PJ[g] = { num:g, hrs:0, std:0, eff:0, cust:'', title:'', by:[] });
+      var h = P.projects[g].hrs;
+      pr.hrs += h; pr.std += h * P.std; pr.eff += h * P.eff;
+      pr.by.push({ name:P.name, hrs:h, codes:Object.keys(P.projects[g].codes).sort() });
+      Object.keys(P.projects[g].codes).forEach(function(k){
+        if (!pr.cust) pr.cust = projs[k].customer || '';
+        if (!pr.title && projs[k].title) pr.title = projs[k].title;
+      });
+    });
+  });
+  var projects = Object.keys(PJ).map(function(g){
+    var pr = PJ[g], b = BG[g];
+    pr.name = structProjName(g, b, pr.title, bl);
+    if (b && b.cust) pr.cust = b.cust;
+    pr.by.sort(function(a,b){ return b.hrs - a.hrs; });
+    if (!bl) { pr.backlog = null; pr.blNote = 'No project master uploaded'; }
+    else if (!b) { pr.backlog = null; pr.blNote = 'Not active on the uploaded master'; }
+    else if (b.bl < 0) { pr.backlog = 0; pr.blNote = 'Over contract by $' + Math.round(-b.bl).toLocaleString(); }
+    else { pr.backlog = b.bl; pr.blNote = b.parts > 1 ? b.parts + ' active lines rolled up' : 'Active'; }
+    return pr;
+  }).sort(function(a,b){ return b.hrs - a.hrs || a.num.localeCompare(b.num); });
+
+  var D = { total:0, cust:0, proj:0, untag:0, other:0, holiday:0, bereave:0, sick:0, vac:0, cost:0, stdCost:0, ratedHrs:0, projRated:0 };
+  people.forEach(function(P){
+    if (!P.has) return;
+    ['total','cust','proj','untag','other','holiday','bereave','sick','vac','cost'].forEach(function(k){ D[k] += P[k]; });
+    if (P.std > 0) { D.stdCost += P.std * P.total; D.ratedHrs += P.total; }
+  });
+  D.util = D.total ? D.proj / D.total : 0;
+  D.stdRate = D.ratedHrs ? D.stdCost / D.ratedHrs : 0;
+  D.effRate = D.ratedHrs ? D.cost / D.ratedHrs : 0;
+  D.backlog = projects.reduce(function(t,p){ return t + (p.backlog || 0); }, 0);
+  if (!split) notes.push('This week was uploaded before holiday and bereavement were tracked separately, so they sit inside “General office & other internal.” Re-upload the week to split them out.');
+  if (D.untag > 0) notes.push(D.untag + ' customer hours were booked without a project number; they count as customer time but not as project hours.');
+
+  return { wk:wk, weekLbl:structWeekLbl(wk), people:people, projects:projects, dept:D, bl:bl,
+           split:split, notes:notes, made:new Date() };
+}
+
+// ── Panel on the capacity sidebar ────────────────────────────────────────
+function structRenderPanel(){
+  var el = document.getElementById('cap-struct');
+  if (!el) return;
+  var bl = structBacklogRead(), wk = structWeek();
+  var t = bl ? structBacklogTotal(bl) : null;
+  el.innerHTML =
+    '<input type="file" id="struct-bl-file" accept=".xlsx,.xlsm" style="display:none" onchange="structHandleMaster(this)">'+
+    '<div class="st-k">Weekly Structural Report</div>'+
+    (bl
+      ? '<div class="st-bl"><b>$' + Math.round(t.total).toLocaleString() + '</b><span>active backlog · ' + t.count + ' projects</span></div>'+
+        '<div class="st-src" title="' + structEsc(bl.file) + '">Uploaded ' + structDateLbl(bl.at) + ' · ' + structEsc(bl.file) + '</div>'
+      : '<div class="st-src none">No project master uploaded yet. Backlog shows once one is.</div>')+
+    '<div class="st-btns">'+
+      '<button onclick="structPickMaster()" title="Projects tab of the project master: Backlog column for Status = Active">' + (bl ? 'Replace master' : 'Upload master') + '</button>'+
+      '<button class="go" onclick="structExport()"' + (wk ? ' title="Download the Excel report for the week ending ' + structEsc(wk.weekKey) + '"' : ' disabled') + '>Export wk ' + (wk ? structEsc(wk.weekKey) : '') + '</button>'+
+    '</div>';
+}
+
+// ── Excel export ─────────────────────────────────────────────────────────
+var STRUCT_EXCELJS = [
+  'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'
+];
+function structLoadExcel(){
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return STRUCT_EXCELJS.reduce(function(p, src){
+    return p.catch(function(){
+      return new Promise(function(ok, bad){
+        var s = document.createElement('script');
+        s.src = src; s.onload = function(){ window.ExcelJS ? ok(window.ExcelJS) : bad(new Error('ExcelJS missing')); };
+        s.onerror = function(){ bad(new Error('Could not load the Excel library')); };
+        document.head.appendChild(s);
+      });
+    });
+  }, Promise.reject());
+}
+function structExport(){
+  var wk = structWeek();
+  if (!wk) { toast('Upload a weekly report first', 'error'); return; }
+  var R = structBuildReport(wk);
+  structLoadExcel().then(function(ExcelJS){
+    var wb = structWorkbook(R, ExcelJS, structCharts(R));
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){
+    var blob = new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Weekly_Structural_Labor_Data_' + (wk.weekDate || wk.weekKey) + '.xlsx';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    toast('Structural report exported for ' + (wk.week || wk.weekKey), 'success');
+  }).catch(function(err){ toast('Export failed: ' + err.message, 'error'); });
+}
+
+// ── Charts for the structural report (drawn on a canvas, placed as images) ──
+var STRUCT_C = { blue:'#257de0', orange:'#f47230', aqua:'#00b894', yellow:'#f2a600',
+                 ink:'#1f2a37', sub:'#5b6b7f', grid:'#e3e8ef', std:'#9aa7b6', surface:'#ffffff' };
+var STRUCT_FONT = 'Arial, Helvetica, sans-serif';
+function structCanvas(w, h){
+  var k = 2, c = document.createElement('canvas');
+  c.width = w * k; c.height = h * k;
+  var x = c.getContext('2d'); x.scale(k, k);
+  x.fillStyle = STRUCT_C.surface; x.fillRect(0, 0, w, h);
+  x.textBaseline = 'middle';
+  return { c:c, x:x, w:w, h:h };
+}
+function structFont(x, px, bold){ x.font = (bold ? '700 ' : '400 ') + px + 'px ' + STRUCT_FONT; }
+function structFit(x, text, max){
+  if (x.measureText(text).width <= max) return text;
+  while (text.length > 1 && x.measureText(text + '…').width > max) text = text.slice(0, -1);
+  return text.replace(/[\s,\-]+$/, '') + '…';
+}
+// bar with a 4px rounded data end, square at the baseline
+function structBar(x, x0, y, len, h, col, roundEnd){
+  if (len <= 0) return;
+  var r = roundEnd ? Math.min(4, len, h/2) : 0;
+  x.fillStyle = col; x.beginPath();
+  x.moveTo(x0, y); x.lineTo(x0 + len - r, y);
+  if (r) x.arcTo(x0 + len, y, x0 + len, y + r, r); else x.lineTo(x0 + len, y);
+  x.lineTo(x0 + len, y + h - r);
+  if (r) x.arcTo(x0 + len, y + h, x0 + len - r, y + h, r); else x.lineTo(x0 + len, y + h);
+  x.lineTo(x0, y + h); x.closePath(); x.fill();
+}
+function structTitle(x, t, s){
+  structFont(x, 15, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'left'; x.fillText(t, 16, 20);
+  if (s) { structFont(x, 11.5); x.fillStyle = STRUCT_C.sub; x.fillText(s, 16, 39); }
+}
+function structLegend(x, items, y, xStart){
+  structFont(x, 11.5); var cx = xStart;
+  items.forEach(function(it){
+    x.fillStyle = it.c; x.beginPath();
+    if (it.dot) { x.arc(cx + 5, y, 5, 0, Math.PI*2); } else { x.rect(cx, y - 5, 12, 10); }
+    x.fill();
+    x.fillStyle = STRUCT_C.sub; x.textAlign = 'left'; x.fillText(it.t, cx + 17, y);
+    cx += 17 + x.measureText(it.t).width + 18;
+  });
+}
+function structTicks(max, n){
+  var raw = max / (n || 4), p = Math.pow(10, Math.floor(Math.log10(raw || 1))), m = raw / p;
+  var step = (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p, out = [];
+  for (var v = 0; v <= max + 1e-9; v += step) out.push(v);
+  if (out[out.length-1] < max) out.push(out[out.length-1] + step);
+  return out;
+}
+function structGrid(x, x0, x1, yTop, yBot, max, fmt){
+  var t = structTicks(max, 5), top = t[t.length-1];
+  structFont(x, 10.5); x.textAlign = 'center';
+  t.forEach(function(v){
+    var px = x0 + (x1 - x0) * v / top;
+    x.strokeStyle = STRUCT_C.grid; x.lineWidth = 1; x.beginPath(); x.moveTo(Math.round(px)+0.5, yTop); x.lineTo(Math.round(px)+0.5, yBot); x.stroke();
+    x.fillStyle = STRUCT_C.sub; x.fillText(fmt(v), px, yBot + 12);
+  });
+  return top;
+}
+
+// 1. How each person's week split up (stacked bars), utilization at the end
+function structChartTeam(R){
+  var crew = R.people.filter(function(P){ return P.has; });
+  var rows = crew.map(function(P){ return { n:P.name, a:P.proj, b:P.other + P.untag, c:P.holiday + P.sick + P.vac + P.bereave, t:P.total, u:P.total ? P.proj/P.total : 0 }; });
+  var D = R.dept;
+  var W = 980, rowH = 40, top = 78, H = top + rows.length * rowH + 40;
+  var g = structCanvas(W, H), x = g.x;
+  structTitle(x, 'How the team’s week was spent', 'Hours by person. The figure at the end of each bar is utilization (customer project hours ÷ all hours). Department: ' + Math.round(D.util*1000)/10 + '%.');
+  structLegend(x, [{ c:STRUCT_C.blue, t:'Customer projects' }, { c:STRUCT_C.orange, t:'Office, internal & untagged' }, { c:STRUCT_C.aqua, t:'Time off (holiday, sick, vacation, bereavement)' }], 60, 16);
+  var x0 = 170, x1 = W - 90, yBot = top + rows.length * rowH;
+  var max = structGrid(x, x0, x1, top - 6, yBot, Math.max.apply(null, rows.map(function(r){ return r.t; }).concat([40])), function(v){ return v + 'h'; });
+  rows.forEach(function(r, i){
+    var y = top + i * rowH + (rowH - 22) / 2, cx = x0, sc = (x1 - x0) / max;
+    structFont(x, 12.5, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'right';
+    x.fillText(structFit(x, r.n, 150), x0 - 12, y + 11);
+    var segs = [[r.a, STRUCT_C.blue], [r.b, STRUCT_C.orange], [r.c, STRUCT_C.aqua]].filter(function(s){ return s[0] > 0; });
+    segs.forEach(function(s, j){
+      var len = s[0] * sc - (j < segs.length - 1 ? 2 : 0);          // 2px surface gap between segments
+      structBar(x, cx, y, len, 22, s[1], j === segs.length - 1);
+      if (len > 34) { structFont(x, 11, true); x.fillStyle = '#ffffff'; x.textAlign = 'center';
+        x.fillText(String(Math.round(s[0]*10)/10), cx + len/2, y + 11.5); }
+      cx += s[0] * sc;
+    });
+    structFont(x, 13, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'left';
+    x.fillText(Math.round(r.u * 100) + '%', cx + 10, y + 11.5);
+  });
+  return g.c.toDataURL('image/png');
+}
+
+// 2. Projects by structural hours, with backlog alongside
+function structChartProjects(R){
+  var list = R.projects.slice(0, 8);
+  var W = 980, rowH = 34, top = 62, H = top + list.length * rowH + 40;
+  var g = structCanvas(W, H), x = g.x;
+  structTitle(x, 'Where the project hours went', 'Structural hours on each project this week' + (R.projects.length > list.length ? ' (top ' + list.length + ' of ' + R.projects.length + ')' : '') + ', with the project’s revenue backlog.');
+  var x0 = 330, x1 = W - 190, yBot = top + list.length * rowH;
+  var max = structGrid(x, x0, x1, top - 6, yBot, Math.max.apply(null, list.map(function(p){ return p.hrs; }).concat([10])), function(v){ return v + 'h'; });
+  structFont(x, 10.5, true); x.fillStyle = STRUCT_C.sub; x.textAlign = 'right'; x.fillText('BACKLOG', W - 18, top - 16);
+  list.forEach(function(p, i){
+    var y = top + i * rowH + (rowH - 20) / 2, len = (x1 - x0) * p.hrs / max;
+    structFont(x, 12, i < STRUCT_TOP); x.fillStyle = STRUCT_C.ink; x.textAlign = 'right';
+    x.fillText(structFit(x, p.num + '  ' + (p.name || ''), 310), x0 - 12, y + 10);
+    structBar(x, x0, y, len, 20, STRUCT_C.blue, true);
+    structFont(x, 12, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'left';
+    x.fillText(Math.round(p.hrs * 10) / 10 + 'h', x0 + len + 8, y + 10.5);
+    structFont(x, 12, p.backlog > 0); x.fillStyle = p.backlog > 0 ? STRUCT_C.ink : STRUCT_C.sub; x.textAlign = 'right';
+    x.fillText(p.backlog == null ? 'n/a' : p.backlog > 0 ? '$' + Math.round(p.backlog).toLocaleString() : '$0', W - 18, y + 10.5);
+  });
+  return g.c.toDataURL('image/png');
+}
+
+// 3. Standard vs effective cost per hour (dumbbell)
+function structChartRates(R){
+  var crew = R.people.filter(function(P){ return P.has && P.std > 0; });
+  var rows = crew.map(function(P){ return { n:P.name, s:P.std, e:P.eff, h:P.total }; });
+  rows.push({ n:'Department', s:R.dept.stdRate, e:R.dept.effRate, h:R.dept.total, dept:true });
+  var W = 980, rowH = 36, top = 80, H = top + rows.length * rowH + 40;
+  var g = structCanvas(W, H), x = g.x;
+  structTitle(x, 'Cost per hour: standard vs effective', 'Standard = salary ÷ 2,080. Effective = weekly salary ÷ hours logged, so a long week pulls the rate down.');
+  structLegend(x, [{ c:STRUCT_C.std, t:'Standard rate', dot:true }, { c:STRUCT_C.blue, t:'Effective rate this week', dot:true }], 62, 16);
+  var vals = []; rows.forEach(function(r){ vals.push(r.s, r.e); });
+  var lo = Math.max(0, Math.floor(Math.min.apply(null, vals) / 10) * 10 - 10), hi = Math.max.apply(null, vals);
+  var x0 = 170, x1 = W - 150, yBot = top + rows.length * rowH;
+  var t = structTicks(hi - lo, 5), span = t[t.length-1];
+  structFont(x, 10.5); x.textAlign = 'center';
+  t.forEach(function(v){ var px = x0 + (x1 - x0) * v / span;
+    x.strokeStyle = STRUCT_C.grid; x.lineWidth = 1; x.beginPath(); x.moveTo(Math.round(px)+0.5, top - 6); x.lineTo(Math.round(px)+0.5, yBot); x.stroke();
+    x.fillStyle = STRUCT_C.sub; x.fillText('$' + Math.round(lo + v), px, yBot + 12); });
+  function px(v){ return x0 + (x1 - x0) * (v - lo) / span; }
+  rows.forEach(function(r, i){
+    var y = top + i * rowH + rowH / 2;
+    if (r.dept) { x.strokeStyle = STRUCT_C.grid; x.beginPath(); x.moveTo(16, y - rowH/2 + 0.5); x.lineTo(W - 16, y - rowH/2 + 0.5); x.stroke(); }
+    structFont(x, 12.5, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'right';
+    x.fillText(structFit(x, r.n, 150), x0 - 12, y);
+    var a = px(r.s), b = px(r.e);
+    x.strokeStyle = '#c3ccd8'; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(a, y); x.lineTo(b, y); x.stroke();
+    [[a, STRUCT_C.std], [b, STRUCT_C.blue]].forEach(function(d){
+      x.fillStyle = STRUCT_C.surface; x.beginPath(); x.arc(d[0], y, 8, 0, Math.PI*2); x.fill();   // 2px surface ring
+      x.fillStyle = d[1]; x.beginPath(); x.arc(d[0], y, 6, 0, Math.PI*2); x.fill();
+    });
+    var diff = r.s ? r.e / r.s - 1 : 0;
+    structFont(x, 12.5, true); x.fillStyle = STRUCT_C.ink; x.textAlign = 'left';
+    var lbl = '$' + r.e.toFixed(2);
+    x.fillText(lbl, x1 + 18, y);
+    var w1 = x.measureText(lbl).width;
+    structFont(x, 11.5, true); x.fillStyle = Math.abs(diff) < 0.0005 ? STRUCT_C.sub : diff < 0 ? '#1e7b4f' : '#b3261e';
+    x.fillText(Math.abs(diff) < 0.0005 ? 'same' : (diff < 0 ? '−' : '+') + Math.abs(diff * 100).toFixed(1) + '%', x1 + 24 + w1, y);
+  });
+  return g.c.toDataURL('image/png');
+}
+
+// width and height of a PNG data URL at 1x (charts are drawn at 2x)
+function structImgSize(src){
+  try {
+    var b = atob(src.split(',')[1].slice(0, 64));
+    var w = (b.charCodeAt(16)<<24 | b.charCodeAt(17)<<16 | b.charCodeAt(18)<<8 | b.charCodeAt(19)) >>> 0;
+    var h = (b.charCodeAt(20)<<24 | b.charCodeAt(21)<<16 | b.charCodeAt(22)<<8 | b.charCodeAt(23)) >>> 0;
+    return { w:w / 2, h:h / 2 };
+  } catch(e){ return { w:980, h:400 }; }
+}
+function structCharts(R){
+  var out = {};
+  try { out.team = structChartTeam(R); } catch(e){}
+  try { if (R.projects.length) out.projects = structChartProjects(R); } catch(e){}
+  try { out.rates = structChartRates(R); } catch(e){}
+  return out;
+}
+function structWorkbook(R, ExcelJS, imgs){
+  var D = R.dept, wb = new ExcelJS.Workbook();
+  wb.creator = 'Basin Financial Portal'; wb.created = R.made;
+  var NAVY = 'FF12263F', INK = 'FF1F2A37', MUTED = 'FF5B6B7F', LINE = 'FFD5DDE8', BAND = 'FFF4F7FB',
+      TOP = 'FFFFF3D6', KPI = 'FFEAF1FA', GREEN = 'FF1E7B4F';
+  var F = function(o){ var b = { name:'Arial', size:10, color:{ argb:INK } }; for (var k in o) b[k] = o[k]; return b; };
+  var fill = function(c){ return { type:'pattern', pattern:'solid', fgColor:{ argb:c } }; };
+  var thin = { style:'thin', color:{ argb:LINE } };
+  var HRS = '#,##0.0;-#,##0.0;"—"', USD = '$#,##0;-$#,##0;"—"', RATE = '$#,##0.00;-$#,##0.00;"—"',
+      PCT = '0.0%;-0.0%;"—"', DIFF = '+0.0%;-0.0%;0.0%';
+  function fx(cell, formula, result, fmt){ cell.value = { formula:formula, result:result }; if (fmt) cell.numFmt = fmt; return cell; }
+  function hdrRow(ws, r, labels, from){
+    labels.forEach(function(t, i){
+      var c = ws.getCell(r, (from||1) + i);
+      c.value = t; c.font = F({ bold:true, color:{ argb:'FFFFFFFF' }, size:9.5 }); c.fill = fill(NAVY);
+      c.alignment = { vertical:'middle', horizontal:i === 0 ? 'left' : 'center', wrapText:true };
+      c.border = { bottom:thin };
+    });
+    ws.getRow(r).height = 32;
+  }
+  function section(ws, r, text, sub){
+    var c = ws.getCell(r, 1); c.value = text; c.font = F({ bold:true, size:13, color:{ argb:NAVY } });
+    if (sub) { var s = ws.getCell(r+1, 1); s.value = sub; s.font = F({ size:9.5, color:{ argb:MUTED }, italic:true }); }
+  }
+  function title(ws, text){
+    ws.getCell('A1').value = text; ws.getCell('A1').font = F({ bold:true, size:18, color:{ argb:NAVY } });
+    ws.getCell('A2').value = 'Week ending ' + R.weekLbl + '  •  Basin Engineering & Surveying, Structural';
+    ws.getCell('A2').font = F({ size:11, color:{ argb:MUTED } });
+    ws.getCell('A3').value = (R.bl ? 'Revenue backlog from ' + R.bl.file + ', uploaded ' + structDateLbl(R.bl.at)
+                                   : 'No project master uploaded, so backlog is blank') +
+                             '  •  Exported ' + structDateLbl(R.made);
+    ws.getCell('A3').font = F({ size:9.5, color:{ argb:MUTED } });
+    ws.getRow(1).height = 26;
+  }
+  // effective above standard reads red (costs more per hour), below reads green
+  function diffCF(ws, ref){
+    ws.addConditionalFormatting({ ref:ref, rules:[
+      { type:'cellIs', operator:'lessThan', formulae:['0'], priority:1, style:{ font:{ color:{ argb:GREEN }, bold:true } } },
+      { type:'cellIs', operator:'greaterThan', formulae:['0'], priority:2, style:{ font:{ color:{ argb:'FFB3261E' }, bold:true } } }
+    ] });
+  }
+  function band(ws, r, c1, c2, on){ if (!on) return; for (var c = c1; c <= c2; c++) ws.getCell(r, c).fill = fill(BAND); }
+  function rule(ws, r, c1, c2){ for (var c = c1; c <= c2; c++) ws.getCell(r, c).border = { bottom:thin }; }
+
+  // ── Dashboard ──────────────────────────────────────────────────────────
+  var TTd = 7 + R.people.length;                // department total row on Summary
+  var DB = wb.addWorksheet('Dashboard', { views:[{ showGridLines:false }],
+    pageSetup:{ orientation:'portrait', fitToPage:true, fitToWidth:1, fitToHeight:0 } });
+  for (var dc = 1; dc <= 15; dc++) DB.getColumn(dc).width = (dc % 4 === 0) ? 2 : 11.5;
+  title(DB, 'Weekly Structural Labor Data');
+  // Two headline panels: utilization (with the hours that make it up) and
+  // effective cost per hour (set against the standard rate). The rest of the
+  // week's numbers sit in a quieter strip underneath.
+  var TEAL = 'FF00A383', TEAL_BG = 'FFE8F6F2', BLUE = 'FF257DE0', BLUE_BG = 'FFEAF2FC';
+  var sumRng = function(L){ return 'Summary!$' + L + '$7:$' + L + '$' + (TTd - 1); };
+  function panel(c1, c2, accent, bg){
+    for (var r = 5; r <= 11; r++) for (var c = c1; c <= c2; c++) DB.getCell(r, c).fill = fill(r === 5 ? accent : bg);
+  }
+  function put(r, c1, c2, val, font, align){
+    DB.mergeCells(r, c1, r, c2);
+    var cell = DB.getCell(r, c1);
+    if (val && typeof val === 'object' && val.formula) { fx(cell, val.formula, val.result, val.fmt); } else cell.value = val;
+    cell.font = F(font); cell.alignment = align || { indent:1, vertical:'middle', horizontal:'left' };
+    return cell;
+  }
+  panel(1, 7, TEAL, TEAL_BG); panel(9, 15, BLUE, BLUE_BG);
+  // utilization
+  put(6, 1, 7, 'Department utilization', { bold:true, size:11, color:{ argb:'FF0B6B57' } });
+  put(7, 1, 7, { formula:'Summary!$K$' + TTd, result:D.util, fmt:PCT }, { bold:true, size:34, color:{ argb:NAVY } });
+  var bar = put(8, 1, 7, { formula:'Summary!$K$' + TTd, result:D.util, fmt:';;;' }, {});
+  DB.addConditionalFormatting({ ref:'A8', rules:[{ type:'dataBar', minLength:0, maxLength:100,
+    cfvo:[{ type:'num', value:0 }, { type:'num', value:1 }], color:{ argb:TEAL } }] });
+  put(9, 1, 3, 'Customer project hours', { size:9.5, color:{ argb:MUTED } });
+  put(9, 4, 7, 'Department hours', { size:9.5, color:{ argb:MUTED } });
+  put(10, 1, 3, { formula:'Summary!$D$' + TTd, result:D.proj, fmt:HRS }, { bold:true, size:15, color:{ argb:INK } });
+  put(10, 4, 7, { formula:'Summary!$C$' + TTd, result:D.total, fmt:HRS }, { bold:true, size:15, color:{ argb:INK } });
+  put(11, 1, 7, 'Customer project hours ÷ every hour logged, time off included', { size:8.5, italic:true, color:{ argb:MUTED } });
+  // effective cost per hour
+  var dDiff = D.effRate - D.stdRate;
+  put(6, 9, 15, 'Effective cost per hour', { bold:true, size:11, color:{ argb:'FF1B5FAE' } });
+  put(7, 9, 15, { formula:'Summary!$M$' + TTd, result:D.effRate, fmt:RATE }, { bold:true, size:34, color:{ argb:NAVY } });
+  put(8, 9, 15, { formula:'IF(Summary!$L$' + TTd + '>0,Summary!$M$' + TTd + '-Summary!$L$' + TTd + ',0)', result:dDiff,
+    fmt:'"$"#,##0.00" an hour above standard";"$"#,##0.00" an hour below standard";"same as standard"' },
+    { bold:true, size:11, color:{ argb:dDiff > 0.005 ? 'FFB3261E' : dDiff < -0.005 ? GREEN : MUTED } });
+  put(9, 9, 11, 'Standard cost per hour', { size:9.5, color:{ argb:MUTED } });
+  put(9, 12, 15, 'Difference', { size:9.5, color:{ argb:MUTED } });
+  put(10, 9, 11, { formula:'Summary!$L$' + TTd, result:D.stdRate, fmt:RATE }, { bold:true, size:15, color:{ argb:INK } });
+  put(10, 12, 15, { formula:'Summary!$N$' + TTd, result:D.stdRate ? Math.round((D.effRate / D.stdRate - 1) * 1e4) / 1e4 : 0, fmt:DIFF },
+    { bold:true, size:15, color:{ argb:dDiff > 0.005 ? 'FFB3261E' : dDiff < -0.005 ? GREEN : INK } });
+  put(11, 9, 15, 'Effective = weekly salary ÷ hours logged; standard = salary ÷ 2,080', { size:8.5, italic:true, color:{ argb:MUTED } });
+  DB.getRow(5).height = 5; DB.getRow(6).height = 22; DB.getRow(7).height = 46; DB.getRow(8).height = 16;
+  DB.getRow(9).height = 16; DB.getRow(10).height = 22; DB.getRow(11).height = 18;
+
+  // the quieter strip
+  var crewIn = R.people.filter(function(P){ return P.has; }).length;
+  put(13, 1, 15, 'Also this week', { bold:true, size:9.5, color:{ argb:MUTED } }, { vertical:'bottom', horizontal:'left' });
+  var minor = [
+    ['Labor cost', { formula:'SUMPRODUCT(' + sumRng('M') + ',' + sumRng('C') + ')', result:D.cost, fmt:USD }, 'weekly salaries'],
+    ['Projects worked', { formula:'COUNTA(Projects!$B$6:$B$' + (5 + Math.max(1, R.projects.length)) + ')', result:R.projects.length, fmt:'0' }, 'with structural hours'],
+    ['Backlog on those projects', { formula:'Projects!$J$' + (6 + R.projects.length), result:D.backlog, fmt:USD },
+      R.bl ? 'uploaded ' + structDateLbl(R.bl.at) : 'no master uploaded'],
+    ['Timesheets in', { formula:'COUNTIF(' + sumRng('C') + ',">0")', result:crewIn, fmt:'0" of ' + R.people.length + '"' }, 'structural team']
+  ];
+  minor.forEach(function(m, i){
+    var c1 = 1 + i * 4, c2 = c1 + 2;
+    for (var c = c1; c <= c2; c++) { DB.getCell(14, c).border = { top:{ style:'thin', color:{ argb:'FFB8C4D2' } } }; }
+    put(14, c1, c2, m[0], { size:9, color:{ argb:MUTED } }, { vertical:'bottom', horizontal:'left' });
+    put(15, c1, c2, m[1], { bold:true, size:14, color:{ argb:INK } }, { vertical:'middle', horizontal:'left' });
+    put(16, c1, c2, m[2], { size:8.5, italic:true, color:{ argb:MUTED } }, { vertical:'top', horizontal:'left' });
+  });
+  DB.getRow(12).height = 10; DB.getRow(13).height = 16; DB.getRow(14).height = 15; DB.getRow(15).height = 22; DB.getRow(16).height = 14;
+  var imgRow = 19;
+  ['team','projects','rates'].forEach(function(key){
+    var src = imgs && imgs[key];
+    if (!src) return;
+    var dims = structImgSize(src);
+    var id = wb.addImage({ base64:src, extension:'png' });
+    DB.addImage(id, { tl:{ col:0.15, row:imgRow - 1 }, ext:{ width:dims.w, height:dims.h } });
+    var rowsUsed = Math.ceil(dims.h / 20) + 1;
+    for (var rr = imgRow; rr < imgRow + rowsUsed; rr++) DB.getRow(rr).height = 15;
+    imgRow += rowsUsed + 1;
+  });
+  var fn = DB.getCell(imgRow, 1);
+  fn.value = 'Team detail, the full time breakdown and every project are on the Summary, Projects and By Employee tabs.';
+  fn.font = F({ size:9, italic:true, color:{ argb:MUTED } });
+
+  // ── Summary ────────────────────────────────────────────────────────────
+  var S = wb.addWorksheet('Summary', { views:[{ showGridLines:false }],
+    pageSetup:{ orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 } });
+  [24,26,10,11,11,12,9,8,9,10,11,13,13,12,9,42].forEach(function(w, i){ S.getColumn(i+1).width = w; });
+  title(S, 'Weekly Structural Labor Data: team detail');
+
+  // A Employee  B Title  C-J hours  K utilization  L standard rate  M effective rate
+  // N effective vs standard  O projects  P note
+  var T0 = 7, n = R.people.length, T1 = T0 + n - 1, TT = T1 + 1;   // team rows and total row
+  section(S, 5, 'Team: hours, utilization and cost rates');
+  hdrRow(S, 6, ['Employee','Title','All hours','Customer project hrs','Untagged customer hrs','General office & other internal',
+    'Holiday','Sick','Vacation','Bereave-ment','Utilization','Standard rate (salary ÷ 2080)',
+    'Effective rate (weekly salary ÷ hrs)','Effective vs standard','Projects','Note']);
+  R.people.forEach(function(P, i){
+    var r = T0 + i, row = S.getRow(r);
+    row.getCell(1).value = P.name; row.getCell(1).font = F({ bold:true });
+    row.getCell(2).value = P.title; row.getCell(2).font = F({ color:{ argb:MUTED } });
+    var hv = [P.total, P.proj, P.untag, P.other, P.holiday, P.sick, P.vac, P.bereave];
+    hv.forEach(function(v, j){ var c = row.getCell(3 + j); c.value = P.has ? Math.round(v*100)/100 : 0; c.numFmt = HRS; });
+    fx(row.getCell(11), 'IF(C' + r + '>0,D' + r + '/C' + r + ',0)', P.has && P.total ? P.proj / P.total : 0, PCT);
+    row.getCell(12).value = Math.round(P.std * 10000) / 10000; row.getCell(12).numFmt = RATE;
+    // weekly salary = standard rate x 40 (salary / 52), spread over the hours logged
+    if (P.hourly) fx(row.getCell(13), 'IF(C' + r + '>0,L' + r + ',0)', P.has ? P.std : 0, RATE);
+    else fx(row.getCell(13), 'IF(C' + r + '>0,L' + r + '*40/C' + r + ',0)', P.has ? P.eff : 0, RATE);
+    fx(row.getCell(14), 'IF(AND(L' + r + '>0,M' + r + '>0),ROUND(M' + r + '/L' + r + '-1,4),0)', P.has && P.std && P.eff ? Math.round((P.eff / P.std - 1) * 1e4) / 1e4 : 0, DIFF);
+    row.getCell(15).value = Object.keys(P.projects).length; row.getCell(15).numFmt = '0;-0;"—"';
+    var note = !P.has ? 'No timesheet in this week’s report'
+             : (!P.salary && !P.hourly) ? 'No salary on Employees tab'
+             : (!P.hourly && P.total < STRUCT_FULL_WEEK) ? 'Partial week: effective rate runs above standard'
+             : P.hourly ? 'Hourly: effective = hourly rate' : '';
+    row.getCell(16).value = note; row.getCell(16).font = F({ size:9, italic:true, color:{ argb:MUTED } });
+    for (var c = 3; c <= 15; c++) { row.getCell(c).alignment = { horizontal:'right' }; row.getCell(c).font = F({ color:{ argb:P.has ? INK : 'FF9AA7B6' } }); }
+    row.getCell(13).font = F({ bold:true, color:{ argb:P.has ? INK : 'FF9AA7B6' } });
+    band(S, r, 1, 16, i % 2 === 1); rule(S, r, 1, 16);
+  });
+  // department total
+  var tr = S.getRow(TT), rng = function(L){ return L + T0 + ':' + L + T1; };
+  tr.getCell(1).value = 'Structural department'; tr.getCell(2).value = 'Team members with a timesheet';
+  for (var c = 3; c <= 10; c++) { var L = String.fromCharCode(64 + c);
+    fx(tr.getCell(c), 'SUM(' + rng(L) + ')', [D.total,D.proj,D.untag,D.other,D.holiday,D.sick,D.vac,D.bereave][c-3], HRS); }
+  fx(tr.getCell(11), 'IF(C' + TT + '>0,D' + TT + '/C' + TT + ',0)', D.util, PCT);
+  var rated = 'SUMIF(' + rng('L') + ',">0",' + rng('C') + ')';
+  fx(tr.getCell(12), 'IF(' + rated + '>0,SUMPRODUCT(' + rng('L') + ',' + rng('C') + ')/' + rated + ',0)', D.stdRate, RATE);
+  fx(tr.getCell(13), 'IF(' + rated + '>0,SUMPRODUCT(' + rng('M') + ',' + rng('C') + ')/' + rated + ',0)', D.effRate, RATE);
+  fx(tr.getCell(14), 'IF(AND(L' + TT + '>0,M' + TT + '>0),ROUND(M' + TT + '/L' + TT + '-1,4),0)', D.stdRate ? Math.round((D.effRate / D.stdRate - 1) * 1e4) / 1e4 : 0, DIFF);
+  tr.getCell(15).value = R.projects.length;
+  tr.getCell(16).value = 'Blended rates are weighted by each person’s hours';
+  for (var c3 = 1; c3 <= 16; c3++) {
+    var cl = tr.getCell(c3);
+    cl.font = F({ bold:true, color:{ argb:c3 === 16 ? MUTED : NAVY }, italic:c3 === 16 || c3 === 2, size:c3 === 16 || c3 === 2 ? 9 : 10.5 });
+    cl.border = { top:{ style:'medium', color:{ argb:NAVY } } };
+    if (c3 >= 3 && c3 <= 15) cl.alignment = { horizontal:'right' };
+  }
+  tr.height = 20;
+  diffCF(S, 'N' + T0 + ':N' + TT);
+  S.addConditionalFormatting({ ref:'K' + T0 + ':K' + T1, rules:[{ type:'dataBar', minLength:0, maxLength:100,
+    cfvo:[{ type:'num', value:0 }, { type:'num', value:1 }], color:{ argb:'FF00B894' } }] });
+
+  // Where the time went
+  var W0 = TT + 3;
+  section(S, W0, 'Where the department’s time went', 'Every hour logged by the team this week, project by project, then non-project time.');
+  hdrRow(S, W0 + 2, ['Category','','Customer','','','','Hours','Share of dept hours','','']);
+  S.mergeCells(W0 + 2, 1, W0 + 2, 2); S.mergeCells(W0 + 2, 3, W0 + 2, 6); S.mergeCells(W0 + 2, 8, W0 + 2, 10);
+  var cats = R.projects.map(function(p, i){
+    return { lbl:p.num + '  ' + (p.name || ''), cust:p.cust, f:'Projects!E' + (6 + i), v:p.hrs, top:i < STRUCT_TOP };
+  }).concat([
+    { lbl:'Untagged customer time', cust:'No project number', f:'E' + TT, v:D.untag },
+    { lbl:'General office & other internal', cust:R.split ? 'Internal' : 'Internal (holiday and bereavement included this week)', f:'F' + TT, v:D.other },
+    { lbl:'Holiday', cust:'Internal', f:'G' + TT, v:D.holiday },
+    { lbl:'Sick', cust:'Internal', f:'H' + TT, v:D.sick },
+    { lbl:'Vacation', cust:'Internal', f:'I' + TT, v:D.vac },
+    { lbl:'Bereavement', cust:'Internal', f:'J' + TT, v:D.bereave }
+  ]);
+  var c0 = W0 + 3;
+  cats.forEach(function(k, i){
+    var r = c0 + i, row = S.getRow(r);
+    S.mergeCells(r, 1, r, 2); S.mergeCells(r, 3, r, 6); S.mergeCells(r, 8, r, 10);
+    row.getCell(1).value = k.lbl; row.getCell(1).font = F({ bold:!!k.top });
+    row.getCell(3).value = k.cust; row.getCell(3).font = F({ color:{ argb:MUTED }, size:9.5 });
+    fx(row.getCell(7), k.f, k.v, HRS).font = F({ bold:!!k.top });
+    row.getCell(7).alignment = { horizontal:'right' };
+    fx(row.getCell(8), 'IF($C$' + TT + '>0,G' + r + '/$C$' + TT + ',0)', D.total ? k.v / D.total : 0, PCT).font = F({});
+    if (k.top) for (var cc = 1; cc <= 10; cc++) row.getCell(cc).fill = fill(TOP);
+    rule(S, r, 1, 10);
+  });
+  var cEnd = c0 + cats.length - 1;
+  S.addConditionalFormatting({ ref:'H' + c0 + ':H' + cEnd, rules:[{ type:'dataBar', minLength:0, maxLength:100,
+    cfvo:[{ type:'num', value:0 }, { type:'num', value:1 }], color:{ argb:'FF5B9BD5' } }] });
+  var tw = S.getRow(cEnd + 1);
+  S.mergeCells(cEnd + 1, 1, cEnd + 1, 2); S.mergeCells(cEnd + 1, 8, cEnd + 1, 10);
+  tw.getCell(1).value = 'All hours'; fx(tw.getCell(7), 'SUM(G' + c0 + ':G' + cEnd + ')', D.total, HRS);
+  fx(tw.getCell(8), 'SUM(H' + c0 + ':H' + cEnd + ')', D.total ? 1 : 0, PCT);
+  for (var cw = 1; cw <= 10; cw++) { var x0 = tw.getCell(cw); x0.font = F({ bold:true, color:{ argb:NAVY } }); x0.border = { top:{ style:'medium', color:{ argb:NAVY } } }; }
+  tw.getCell(7).alignment = { horizontal:'right' };
+  S.getCell(cEnd + 2, 1).value = 'Highlighted rows are the ' + STRUCT_TOP + ' projects with the most structural hours.';
+  S.getCell(cEnd + 2, 1).font = F({ size:9, italic:true, color:{ argb:MUTED } });
+  // anything about this week's data worth knowing (missing timesheets are in the Note column)
+  R.notes.filter(function(t){ return !/timesheet/.test(t); }).forEach(function(t, i){
+    var c = S.getCell(cEnd + 3 + i, 1); c.value = t; c.font = F({ size:9, italic:true, color:{ argb:MUTED } });
+  });
+  S.views = [{ state:'frozen', ySplit:0, showGridLines:false }];
+
+  // ── Projects ───────────────────────────────────────────────────────────
+  var Pj = wb.addWorksheet('Projects', { views:[{ state:'frozen', ySplit:5, showGridLines:false }],
+    pageSetup:{ orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 } });
+  [7,11,42,28,12,11,42,14,13,15].forEach(function(w, i){ Pj.getColumn(i+1).width = w; });
+  title(Pj, 'Projects the structural team worked');
+  hdrRow(Pj, 5, ['Rank','Project #','Project','Customer','Structural hours','Share of dept hours','Team on the project (hours)',
+    'Labor cost at effective rates','Blended effective rate','Revenue backlog']);
+  R.projects.forEach(function(p, i){
+    var r = 6 + i, row = Pj.getRow(r), top = i < STRUCT_TOP;
+    row.getCell(1).value = i + 1;
+    row.getCell(2).value = p.num;
+    row.getCell(3).value = p.name || '(name not on the master)';
+    row.getCell(4).value = p.cust;
+    row.getCell(5).value = Math.round(p.hrs * 100) / 100; row.getCell(5).numFmt = HRS;
+    fx(row.getCell(6), 'IF(Summary!$C$' + TT + '>0,E' + r + '/Summary!$C$' + TT + ',0)', D.total ? p.hrs / D.total : 0, PCT);
+    row.getCell(7).value = p.by.map(function(b){ return b.name + ' ' + (Math.round(b.hrs*10)/10); }).join(', ');
+    row.getCell(8).value = Math.round(p.eff * 100) / 100; row.getCell(8).numFmt = USD;
+    fx(row.getCell(9), 'IF(E' + r + '>0,H' + r + '/E' + r + ',0)', p.hrs ? p.eff / p.hrs : 0, RATE);
+    if (p.backlog == null) { row.getCell(10).value = 'n/a'; }
+    else { row.getCell(10).value = Math.round(p.backlog * 100) / 100; row.getCell(10).numFmt = USD; }
+    for (var c = 1; c <= 10; c++) {
+      var cl = row.getCell(c);
+      cl.font = F({ bold:top && (c === 2 || c === 3 || c === 9 || c === 10), size:c === 7 ? 9 : 10,
+                    color:{ argb:c === 7 || (c === 10 && p.backlog == null) ? MUTED : INK } });
+      cl.alignment = { vertical:'top', wrapText:c === 3 || c === 7, horizontal:(c >= 5 && c !== 7) ? 'right' : (c === 1 ? 'center' : 'left') };
+      if (top) cl.fill = fill(TOP); else band(Pj, r, c, c, i % 2 === 1);
+      cl.border = { bottom:thin };
+    }
+  });
+  var PT = 6 + R.projects.length, pt = Pj.getRow(PT), PL = PT - 1;
+  var effTot = R.projects.reduce(function(t,p){ return t + p.eff; }, 0);
+  pt.getCell(2).value = 'Total'; pt.getCell(3).value = R.projects.length + ' projects';
+  fx(pt.getCell(5), 'SUM(E6:E' + PL + ')', D.proj, HRS);
+  fx(pt.getCell(6), 'IF(Summary!$C$' + TT + '>0,E' + PT + '/Summary!$C$' + TT + ',0)', D.total ? D.proj / D.total : 0, PCT);
+  fx(pt.getCell(8), 'SUM(H6:H' + PL + ')', effTot, USD);
+  fx(pt.getCell(9), 'IF(E' + PT + '>0,H' + PT + '/E' + PT + ',0)', D.proj ? effTot / D.proj : 0, RATE);
+  fx(pt.getCell(10), 'SUM(J6:J' + PL + ')', D.backlog, USD);
+  for (var c4 = 1; c4 <= 10; c4++) { var x = pt.getCell(c4);
+    x.font = F({ bold:true, color:{ argb:NAVY } }); x.border = { top:{ style:'medium', color:{ argb:NAVY } } };
+    if (c4 >= 5) x.alignment = { horizontal:'right' }; }
+  if (R.projects.length) Pj.addConditionalFormatting({ ref:'E6:E' + PL, rules:[{ type:'dataBar', minLength:0, maxLength:100,
+    cfvo:[{ type:'num', value:0 }, { type:'max' }], color:{ argb:'FF5B9BD5' } }] });
+  Pj.getCell(PT + 2, 2).value = 'Highlighted: the ' + STRUCT_TOP + ' projects with the most structural hours. Blended effective rate = labor cost ÷ hours, each person’s hours at their effective rate. Backlog n/a: not an active project on the uploaded master.';
+  Pj.getCell(PT + 2, 2).font = F({ size:9, italic:true, color:{ argb:MUTED } });
+
+  // ── Hours by employee and project (matrix) ─────────────────────────────
+  var M = wb.addWorksheet('By Employee', { views:[{ state:'frozen', xSplit:2, ySplit:5, showGridLines:false }],
+    pageSetup:{ orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0 } });
+  var crew = R.people.filter(function(P){ return P.has; });
+  M.getColumn(1).width = 11; M.getColumn(2).width = 50;
+  crew.forEach(function(P, i){ M.getColumn(3 + i).width = 12; });
+  M.getColumn(3 + crew.length).width = 12;
+  title(M, 'Hours by employee and project');
+  hdrRow(M, 5, ['Project #','Project'].concat(crew.map(function(P){ return P.name; })).concat(['Total']));
+  R.projects.forEach(function(p, i){
+    var r = 6 + i, row = M.getRow(r);
+    row.getCell(1).value = p.num; row.getCell(2).value = p.name;
+    crew.forEach(function(P, j){
+      var col = 3 + j, L = M.getColumn(col).letter, h = (P.projects[p.num] || {}).hrs || 0;
+      row.getCell(col).value = Math.round(h * 100) / 100; row.getCell(col).numFmt = HRS;
+      if (h > 0) row.getCell(col).fill = fill(h >= 16 ? 'FFBFD7EE' : h >= 6 ? 'FFDCE8F5' : 'FFEEF4FA');
+      row.getCell(col).alignment = { horizontal:'center' };
+      row.getCell(col).font = F({ bold:h >= 16 });
+    });
+    var tc = 3 + crew.length, L1 = M.getColumn(3).letter, L2 = M.getColumn(tc - 1).letter;
+    fx(row.getCell(tc), crew.length ? 'SUM(' + L1 + r + ':' + L2 + r + ')' : '0', p.hrs, HRS).font = F({ bold:true });
+    row.getCell(tc).alignment = { horizontal:'center' };
+    row.getCell(1).font = F({ bold:i < STRUCT_TOP }); row.getCell(2).font = F({ bold:i < STRUCT_TOP });
+    rule(M, r, 1, tc);
+  });
+  var MT = 6 + R.projects.length, mt = M.getRow(MT);
+  mt.getCell(2).value = 'Customer project hours';
+  for (var j = 0; j <= crew.length; j++) {
+    var col2 = 3 + j, LL = M.getColumn(col2).letter;
+    fx(mt.getCell(col2), 'SUM(' + LL + '6:' + LL + (MT - 1) + ')', j < crew.length ? crew[j].proj : D.proj, HRS);
+    mt.getCell(col2).alignment = { horizontal:'center' };
+  }
+  for (var c5 = 1; c5 <= 3 + crew.length; c5++) { var y = mt.getCell(c5); y.font = F({ bold:true, color:{ argb:NAVY } }); y.border = { top:{ style:'medium', color:{ argb:NAVY } } }; }
+  M.getCell(MT + 2, 2).value = 'Shading deepens with hours. Only team members with a timesheet this week appear here.';
+  M.getCell(MT + 2, 2).font = F({ size:9, italic:true, color:{ argb:MUTED } });
+
+  return wb;
 }
 
 
