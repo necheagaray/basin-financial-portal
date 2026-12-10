@@ -6463,20 +6463,79 @@ function renderBudget() {
   else if (BUDGET_TAB === 'detailed') renderBudgetDetailed(el);
   else if (BUDGET_TAB === 'wc26')     renderBudgetWC26(el);
   else                                renderBudgetQ4(el);
+  if (BUDGET_TAB === 'summary' || BUDGET_TAB === 'detailed') {
+    var warn = bgIntegrityBanner();
+    if (warn) el.insertAdjacentHTML('afterbegin', warn);
+  }
 }
 
 // ── Shared: compute key metrics from BUDGET_DATA + actuals ────────────────
+// ── One source for every full-year P&L figure ───────────────────────────
+// Rows are found by their label, never by position: inserting a subtotal
+// (e.g. Total – Business Overhead) must not change what any page reads.
+// Summary, the planets, the Detailed tab and the integrity check all use this.
+var BG_KEY_ROWS = { rev:'Total Income', cos:'Total Cost of Sales', gp:'GROSS PROFIT', exp:'Total Expense', ebitda:'EBITDA' };
+function bgFindRow(label){
+  var want = String(label).trim().toUpperCase();
+  return (BUDGET_DATA||[]).filter(function(r){ return String(r.label||'').trim().toUpperCase() === want; })[0] || null;
+}
+function bgMonthCount(i){ return i === 0 ? 7 : 1; }
+// For each key line: monthly values (adjusted, actual-or-forecast per month),
+// the closed-month total, the open-month total and the full year.
+function bgPL(){
+  var out = { closedMonths:0, missing:[] };
+  for (var i = 0; i < 6; i++) if (bgMonthActual(i)) out.closedMonths += bgMonthCount(i);
+  Object.keys(BG_KEY_ROWS).forEach(function(k){
+    var r = bgFindRow(BG_KEY_ROWS[k]);
+    if (!r) out.missing.push(BG_KEY_ROWS[k]);
+    var v = r ? bgRowVals(r) : [0,0,0,0,0,0,0], a = 0, p = 0;
+    for (var i = 0; i < 6; i++) { if (bgMonthActual(i)) a += (v[i]||0); else p += (v[i]||0); }
+    out[k] = { m:v.slice(0,6), act:a, proj:p, fy:a + p };
+  });
+  return out;
+}
 function bgCalcMetrics() {
-  var rows = BUDGET_DATA;
-  function fy(i) { return bgRowVals(rows[i])[6] || 0; }
-  var rev    = fy(2);   // Total Income
-  var cos    = fy(21);  // Total Cost of Sales
-  var gp     = fy(22);  // GROSS PROFIT
-  var gpm    = rev > 0 ? gp/rev : 0;
-  var exp    = fy(65);  // Total Expense
-  var ebitda = fy(66);  // EBITDA
-  var ebitdap= rev > 0 ? ebitda/rev : 0;
-  return {rev:rev, cos:cos, gp:gp, gpm:gpm, exp:exp, ebitda:ebitda, ebitdap:ebitdap};
+  var P = bgPL();
+  var rev = P.rev.fy, gp = P.gp.fy, ebitda = P.ebitda.fy;
+  return { rev:rev, cos:P.cos.fy, gp:gp, gpm:rev > 0 ? gp/rev : 0, exp:P.exp.fy,
+           ebitda:ebitda, ebitdap:rev > 0 ? ebitda/rev : 0 };
+}
+// Integrity check: the full year must equal the sum of its months, the
+// subtotals must foot (GP = Revenue − COS, EBITDA = GP − Expense), and each
+// open month must equal the active Q4 forecast. Returns a list of problems.
+function bgIntegrity(){
+  var P = bgPL(), bad = [];
+  function near(a, b){ return Math.abs((a||0) - (b||0)) < 0.5; }
+  P.missing.forEach(function(l){ bad.push('Row "'+l+'" is missing from the P&L.'); });
+  Object.keys(BG_KEY_ROWS).forEach(function(k){
+    var r = bgFindRow(BG_KEY_ROWS[k]); if (!r) return;
+    var v = bgRowVals(r), sum = 0; for (var i = 0; i < 6; i++) sum += (v[i]||0);
+    if (!near(sum, v[6])) bad.push(BG_KEY_ROWS[k]+': full year '+Math.round(v[6])+' ≠ sum of months '+Math.round(sum)+'.');
+    if (!near(P[k].fy, v[6])) bad.push(BG_KEY_ROWS[k]+': summary '+Math.round(P[k].fy)+' ≠ detailed '+Math.round(v[6])+'.');
+  });
+  for (var i = 0; i < 6; i++) {
+    if (!near(P.gp.m[i], P.rev.m[i] - P.cos.m[i])) bad.push(BG_LABELS[i]+': Gross Profit does not equal Revenue − Cost of Sales.');
+    if (!near(P.ebitda.m[i], P.gp.m[i] - P.exp.m[i])) bad.push(BG_LABELS[i]+': EBITDA does not equal Gross Profit − Expense.');
+  }
+  var act = (typeof q4vActive === 'function') ? q4vActive() : null;
+  if (act && act.values && act.rowMap) {
+    ['oct','nov','dec'].forEach(function(mk){
+      var i = BG_MONTHS.indexOf(mk); if (bgMonthActual(i) || !act.values[mk]) return;
+      Object.keys(BG_KEY_ROWS).forEach(function(k){
+        var key = act.rowMap[BG_KEY_ROWS[k]], f = key ? act.values[mk][key] : undefined;
+        if (f !== undefined && !near(f, P[k].m[i])) bad.push(BG_LABELS[i]+' '+BG_KEY_ROWS[k]+': page '+Math.round(P[k].m[i])+' ≠ forecast “'+act.name+'” '+Math.round(f)+'.');
+      });
+    });
+  }
+  return bad;
+}
+function bgIntegrityBanner(){
+  var bad = bgIntegrity();
+  if (!bad.length) return '';
+  if (window.console) console.error('[B&F integrity]', bad);
+  return '<div class="bg-integrity" role="alert" style="margin:10px 28px;padding:12px 16px;border-radius:10px;background:rgba(235,98,99,0.14);border:1px solid rgba(235,98,99,0.6);color:#ffd2cf;font:600 13px Inter,sans-serif;">'+
+    '⚠ These figures do not reconcile. Do not rely on them until this is fixed:<ul style="margin:6px 0 0 18px;font-weight:500;">'+
+    bad.slice(0,8).map(function(b){ return '<li>'+b+'</li>'; }).join('')+'</ul></div>';
 }
 
 function bgFmtM(n) {
@@ -7932,12 +7991,8 @@ function bgSpanLabel(wantActual){
 }
 
 function renderBudgetSummary(el) {
-  var M = bgCalcMetrics();
-  var actualMonths = 0;
-  BG_IS_ACTUAL.forEach(function(on,i){ if (on) actualMonths += (i===0 ? 7 : 1); });
-  BG_MONTHS.forEach(function(mk,i){
-    if (i>0 && !BG_IS_ACTUAL[i] && Object.keys(BUDGET_ACTUALS[mk]||{}).length>0) actualMonths++;
-  });
+  var M = bgCalcMetrics(), PL = bgPL();
+  var actualMonths = PL.closedMonths;
 
   // ── Planet data ────────────────────────────────────────────────────────────
   var planets = [
@@ -8125,17 +8180,12 @@ function renderBudgetSummary(el) {
   }).join('');
 
   // ── Summary table with 3 cols: Actuals | Projected | Total ────────────────
-  function rowAct(i)  { var v=bgRowVals(BUDGET_DATA[i]); var t=0;
-    for (var c=0;c<6;c++) if (BG_IS_ACTUAL[c]) t += (v[c]||0); return t; }
-  function rowProj(i) { var v=bgRowVals(BUDGET_DATA[i]); var t=0;
-    for (var c=0;c<6;c++) if (!BG_IS_ACTUAL[c]) t += (v[c]||0); return t; }
-  function rowFY(i)   { return rowAct(i)+rowProj(i); }
-
-  var rev_a=rowAct(2),  rev_p=rowProj(2),  rev_t=rowFY(2);
-  var cos_a=rowAct(21), cos_p=rowProj(21), cos_t=rowFY(21);
-  var gp_a=rev_a-cos_a, gp_p=rev_p-cos_p, gp_t=rev_t-cos_t;
-  var exp_a=rowAct(65), exp_p=rowProj(65), exp_t=rowFY(65);
-  var ebi_a=gp_a-exp_a, ebi_p=gp_p-exp_p, ebi_t=gp_t-exp_t;
+  // Every figure comes from bgPL(), which reads rows by label
+  var rev_a=PL.rev.act,    rev_p=PL.rev.proj,    rev_t=PL.rev.fy;
+  var cos_a=PL.cos.act,    cos_p=PL.cos.proj,    cos_t=PL.cos.fy;
+  var gp_a=PL.gp.act,      gp_p=PL.gp.proj,      gp_t=PL.gp.fy;
+  var exp_a=PL.exp.act,    exp_p=PL.exp.proj,    exp_t=PL.exp.fy;
+  var ebi_a=PL.ebitda.act, ebi_p=PL.ebitda.proj, ebi_t=PL.ebitda.fy;
 
   function pct(n,d) { return d>0 ? (n/d*100).toFixed(1)+'%' : '—'; }
 
@@ -8457,10 +8507,8 @@ function bgCollapseLabel(){
 }
 
 function renderBudgetDetailed(el) {
-  var isActual = BG_IS_ACTUAL.slice();
-  BG_MONTHS.forEach(function(mk,i){ if (Object.keys(BUDGET_ACTUALS[mk]||{}).length>0) isActual[i]=true; });
-  var actualMonths = 7;
-  BG_MONTHS.forEach(function(mk,i){ if (i>0 && Object.keys(BUDGET_ACTUALS[mk]||{}).length>0) actualMonths++; });
+  var isActual = BG_MONTHS.map(function(mk,i){ return bgMonthActual(i); });
+  var actualMonths = bgPL().closedMonths;
   var actualPct  = Math.round(actualMonths/12*100);
   var ACTUALS_COLOR = '#4ade80';
   var PROJ_COLOR    = 'rgba(251,191,36,0.7)';
@@ -9184,7 +9232,7 @@ function q4SetPctRate(month, key, v){
 }
 function q4RevDefault(month){
   var col = {oct:3, nov:4, dec:5}[month];
-  var row = BUDGET_DATA[1];                      // 4000 - Project Income
+  var row = bgFindRow('4000 · Project Income');
   if (!row) return 0;
   var v = (typeof bgRowVals === 'function') ? bgRowVals(row) : (row.vals||[]);
   return v[col] || 0;
